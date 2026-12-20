@@ -152,6 +152,7 @@
       <!-- 핵심 요약 배지 -->
       <div class="flex flex-wrap gap-2 mt-4">
         <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">✈️ 진에어 LJ001 / LJ002</span>
+        <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🚗 인천공항 T2 AMANO 발렛 (<span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span>)</span>
         <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🚐 클룩 픽업(<span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)·샌딩(<span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)</span>
         <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🤿 코타오 다이브원 (5박)</span>
         <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🏨 이스틴 그랜드 호텔 사톤 (3박)</span>
@@ -243,10 +244,14 @@
         <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
           <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">14:30 ~ 15:30</div>
           <div>
-            <h3 class="font-bold text-gray-900 text-base" data-editable="true">인천국제공항 제2여객터미널(T2) 도착</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-gray-900 text-base" data-editable="true">인천공항 T2 AMANO 발렛 주차 접수 및 탑승 수속</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">발렛예약확정</span>
+            </div>
             <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
-              <li>주소: 인천 중구 제2터미널대로 446</li>
-              <li>진에어 체크인, 위탁수하물 위탁, 출국 심사 후 탑승구 이동</li>
+              <li><strong>발렛 업체 / 장소</strong>: AMANO 주차대행서비스 (인천국제공항 제2여객터미널 T2 · 인천 중구 제2터미널대로 446)</li>
+              <li><strong>등록 차량</strong>: 현대 싼타페TM (<strong><span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span></strong>) · 귀국 차량 인수 예정: <strong>2027. 01. 22 (금) 06:00</strong></li>
+              <li>진에어 LJ001(17:20~17:30 출발) 체크인 카운터 수속 전 지정 접수처에서 차량 인계 후 위탁수하물 수속 및 출국장 이동</li>
             </ul>
           </div>
         </div>
@@ -384,10 +389,13 @@
         <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
           <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">14:45 ~ 15:30</div>
           <div>
-            <h3 class="font-bold text-gray-900 text-base" data-editable="true">코타오 매핫 부두 도착 및 다이브원 픽업 미팅</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-gray-900 text-base" data-editable="true">코타오 매핫 부두 도착 및 다이브원 픽업 미팅</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">픽업확정</span>
+            </div>
             <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
               <li>부두 하선 시 코타오 환경 입도세 납부 (1인 20 THB × 3인 = <strong>60 THB 현금</strong>)</li>
-              <li>매핫 부두 출구에서 다이브원(Dive One) 픽업 차량 미팅</li>
+              <li><strong>다이브원(Dive One) 15:00 픽업 확정</strong>: 꼬따오 선착장 도착 후 <strong>EXIT 출구를 지나 '아마존 카페(Café Amazon)' 앞</strong>으로 이동하시면 다이브원 픽업 차량이 대기합니다.</li>
             </ul>
           </div>
         </div>
@@ -395,10 +403,14 @@
         <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
           <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">15:30 ~ 17:30</div>
           <div>
-            <h3 class="font-bold text-gray-900 text-base" data-editable="true">다이브원 꼬따오(Dive One) 체크인 및 장비 피팅</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-bold text-gray-900 text-base" data-editable="true">다이브원 꼬따오(Dive One) 체크인 및 장비 피팅</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">5박+4일다이빙확정</span>
+            </div>
             <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+              <li><strong>확정 객실</strong>: 프리미엄 에어컨룸(1,600 THB/박) + 엑스트라베드 추가(500 THB/박) · 5박 (01/13 체크인 ~ 01/18 체크아웃)</li>
               <li>다이빙 면책 서류 작성, C-카드 확인, 렌탈 장비 체크 및 숙소 체크인</li>
-              <li><strong>현장 결제</strong>: 코타오 5박 숙박비 (1박 2,100 THB × 5박 = <strong>10,500 THB</strong>) + 숙소/장비 디파짓(약 <strong>1,000 THB</strong>)</li>
+              <li><strong>현장 결제</strong>: 코타오 5박 숙박비 (2,100 THB × 5박 = <strong>10,500 THB</strong>) + 숙소/장비 디파짓(약 <strong>1,000 THB</strong>)</li>
             </ul>
           </div>
         </div>
@@ -697,10 +709,10 @@
         <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
           <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">18:00 ~ 20:00</div>
           <div>
-            <h3 class="font-bold text-gray-900 text-base" data-editable="true">아이콘시암 저녁 식사 및 리버파크 분수쇼</h3>
+            <h3 class="font-bold text-gray-900 text-base" data-editable="true">아이콘시암 저녁 식사 및 리버파크 분수쇼 (또는 뚜이 무카타·새우 낚시)</h3>
             <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
-              <li>저녁: 6층 진저팜 키친(북부요리) 또는 G층 쑥시암 먹거리 (카드 결제 가능)</li>
-              <li>19:30 야외 리버파크 분수쇼 관람 및 차오프라야 강 야경 감상</li>
+              <li><strong>옵션 A (아이콘시암)</strong>: 6층 진저팜 키친 또는 G층 쑥시암 식사 + 19:30 야외 리버파크 분수쇼 감상</li>
+              <li><strong>옵션 B (이색 로컬 체험 추천)</strong>: 아이콘시암 도보 15분 거리 <strong>뚜이 무카타 차른나콘 16 지점(Tui Mu Kratha)</strong> 17:30경 방문 — 태국식 고기·샤브샤브 구이 + 중앙 수조 징거미새우 낚시 1시간 체험(약 100 THB, 구이 요청 시 조리비 별도)</li>
             </ul>
           </div>
         </div>
@@ -822,9 +834,10 @@
         <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
           <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">22:50 ~ 06:05</div>
           <div>
-            <h3 class="font-bold text-gray-900 text-base" data-editable="true">[귀국 비행] 진에어 LJ002편 (BKK ➔ ICN T2)</h3>
+            <h3 class="font-bold text-gray-900 text-base" data-editable="true">[DAY 11 귀국] 진에어 LJ002편 (BKK ➔ ICN T2) 및 AMANO 발렛 차량 인수</h3>
             <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
-              <li>다음 날 <strong>2027. 01. 22 (금) 06:05</strong> 인천공항 제2여객터미널(T2) 도착 및 귀가</li>
+              <li>다음 날 <strong>2027. 01. 22 (금) 06:00~06:05</strong> 인천공항 제2여객터미널(T2) 도착</li>
+              <li>입국 수속 및 수하물 수령 후 <strong>AMANO 발렛 주차 접수처에서 현대 싼타페TM (<span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span>) 인수</strong> 및 귀가</li>
             </ul>
           </div>
         </div>
@@ -854,6 +867,13 @@
                 <td class="py-3 px-3">결제완료<br><span class="text-xs text-gray-500">(발급기한: 2027-05-26)</span></td>
                 <td class="py-3 px-3">• <strong>한국 출국 전:</strong> QR 미리 등록 후 '회선 끔' 유지 (삭제 절대 금지)<br>• <strong>방콕 착륙 후:</strong> 한국 유심 데이터 로밍 끄기 ➔ 태국 eSIM 켜기 ➔ 데이터 로밍 ON ➔ 셀룰러 데이터 전환</td>
               </tr>
+              <tr class="bg-blue-50/30">
+                <td class="py-3 px-3 whitespace-nowrap font-medium">01/12~22</td>
+                <td class="py-3 px-3"><strong>인천공항 T2 발렛 주차</strong><br><span class="text-xs text-gray-500">AMANO 주차대행서비스<br>(인천국제공항 제2여객터미널)</span></td>
+                <td class="py-3 px-3">차량번호:<br><strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span></strong><br><span class="text-xs text-gray-500">(현대 싼타페TM)</span></td>
+                <td class="py-3 px-3">예약확정<br><span class="text-xs text-gray-500">(귀국 시 주차료 정산)</span></td>
+                <td class="py-3 px-3">• <strong>입고 일시:</strong> 2027.01.12 (화) <strong>14:30 ~ 15:30</strong> (T2 공식 주차대행 접수장)<br>• <strong>귀국 인수:</strong> 2027.01.22 (금) <strong>06:00</strong> 인천공항 T2 도착 후 차량 인수</td>
+              </tr>
               <tr class="bg-emerald-50/30">
                 <td class="py-3 px-3 whitespace-nowrap font-medium">01/12 (화)</td>
                 <td class="py-3 px-3"><strong>공항 픽업 (클룩)</strong><br><span class="text-xs text-gray-500">Okasto (+66-927484646)<br>전기 세단 4인승 (최대 3인)</span></td>
@@ -877,10 +897,10 @@
               </tr>
               <tr>
                 <td class="py-3 px-3 whitespace-nowrap font-medium">01/13~18</td>
-                <td class="py-3 px-3"><strong>코타오 다이브원</strong><br><span class="text-xs text-gray-500">다이빙 &amp; 5박 숙소</span></td>
-                <td class="py-3 px-3">현장 정산</td>
-                <td class="py-3 px-3">약 1,000 THB<br><span class="text-xs text-gray-500">(체크아웃 시 환급)</span></td>
-                <td class="py-3 px-3">• 숙박비 현장결제: 2,100×5 = 10,500 THB<br>• 다이빙 잔금: 약 30,700 THB</td>
+                <td class="py-3 px-3"><strong>코타오 다이브원</strong><br><span class="text-xs text-gray-500">프리미엄 에어컨룸+엑스트라베드<br>5박 숙박 &amp; 4일 펀다이빙</span></td>
+                <td class="py-3 px-3">카톡 예약확정<br><span class="text-xs text-gray-500">(현장 정산)</span></td>
+                <td class="py-3 px-3">숙박: <strong>10,500 THB</strong><br><span class="text-xs text-gray-500">(1,600+500)×5박</span><br>다이빙 잔금: ~30,700 THB<br>디파짓: ~1,000 THB</td>
+                <td class="py-3 px-3">• <strong>픽업(01/13 15:00):</strong> 꼬따오 선착장 도착 후 <strong>EXIT 출구 지나 '아마존 카페(Café Amazon)' 앞</strong> 미팅<br>• 01/14~17 4일간 다이빙 진행 후 01/18 체크아웃 (체크아웃 시 디파짓 환급)</td>
               </tr>
               <tr>
                 <td class="py-3 px-3 whitespace-nowrap font-medium">01/18~21</td>
@@ -905,6 +925,29 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- 금융·결제 체크리스트 -->
+        <div class="mt-6 pt-5 border-t border-gray-200" data-editable="true">
+          <h3 class="text-base font-bold text-[#0f4c81] mb-3">💳 해외 결제·교통·라운지 금융 체크리스트 (출국 전 필수 확인)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+              <p class="font-bold text-gray-900">1. NH농협 트래블리 체크카드 (아드님 명의)</p>
+              <p class="text-gray-600 mt-1">• 출국 전 NH올원뱅크 앱에서 <strong>태국 바트(THB) 최소 200~300바트 이상 '쏙입금' 충전</strong> 및 자동충전 ON (지하철 개찰구 가승인 대비 · ATM 현금인출은 미등록 상태라 결제·교통 전용으로 사용)</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+              <p class="font-bold text-gray-900">2. 신한 SOL트래블 체크카드 (배우자 명의)</p>
+              <p class="text-gray-600 mt-1">• 신한 SOL뱅크 앱에서 <strong>태국 바트(THB) 사전 환전 충전</strong> 및 부족금액 자동결제 설정 · 해외 원화결제(DCC) 차단 확인 (1인 1카드 원칙으로 단독 태그)</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+              <p class="font-bold text-gray-900">3. 토스뱅크 외화통장 &amp; 체크카드</p>
+              <p class="text-gray-600 mt-1">• 외화통장 설정에서 <strong>'부족한 돈 자동환전' ON</strong> 및 태국 바트(THB) 통화 추가 확인 · 현지 ATM 출금 및 매장 결제 메인 활용</p>
+            </div>
+            <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+              <p class="font-bold text-gray-900">4. KB 노리2 체크카드 (Global형) 라운지 혜택</p>
+              <p class="text-gray-600 mt-1">• 전월(2026년 12월) 실적 <strong>30만 원 이상</strong> 충족 시 연 1회 무료 입장 · 출국 전 <strong>더 라운지(The Lounge)</strong> 앱에 카드 사전 등록 필수</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -978,7 +1021,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v6';
+    const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v7';
     let isEditMode = false;
     let isViewAllMode = false;
 
@@ -1197,7 +1240,7 @@
     });
 
 
-    const ENCRYPTED_SECRETS = {"salt":"VGgpDWT3zZh6BJ8JxLEcbg==","iv":"FJNuLJwU0Bt7Kq4n","iterations":200000,"ciphertext":"bY1gUIgW2/li+XTC7xLCeEtv9oBdR4gPmkKe/MX0l+jRhOmSlFZ3IBCidkSKLhBbQQP8l26X8CKwN5pTBVuZOU39G4LXddVyPgRrFNkK1Y4psgFloRdx18vX1BOkRtihE4PKjMXwCSKgqcE7RYMiUGI74UArnO67ioy3XD7mxyT7N/TTn3SGajYuspCwXmDFyDNt7szJYg1pUV/R/jgM02tSVBvWjS9hLekGpwTapNnkdJSgMTSh1Jjx0n5GYCZ06frfRd/6JF9JfWb2PdH6iZzvzCMiY5VMDf50YU3LjXNO+oFxEQTGLym1Y9ElQz6ZX/p0DUvmQj8lNPsh97hPAymWY1by+rRov9ZL8dahfqacve7Nn3sjS+eiDq2SZxUVLw/WHOAG3//nlomcpBkKBK+gSitETjHiIv1OCrIuhEYHJSIjyh4hb18="};
+    const ENCRYPTED_SECRETS = {"salt":"WE30uSsdDW9aP1SqRgLjqQ==","iv":"8mJx3cGfKQcIDNsS","iterations":200000,"ciphertext":"cXkGynAI2mmSTzmJYmRpHUg/n5vT7qoA4WP6r1xPjh9NGcswXwVlXUBgo48N+lfLwFOBFpeoosDioYBLklxc0/u3nPgZ9O2EyL87Un/UEhkUZ08pntmrC/1nVMzXFA5HgTX3S+EwKc4fXemUu8ZJJKJZ32/O3zhb6QOtcn4+UEAnS9PqhhExZvGMJVGEVHHQja9LM9xBHVkjuoY/8UzyZ7AGBnV3uHoXbiMayOAMoYFDVBCiBGdjAHuXRtkeyJvxHWIhHIJrGuV1QpBB+08mH+DZuUZTb0lLTePLnoj3AnWRkBmkf/YlcmVRTr28r3KpoRiLrkFKw9eEDgwAqfOHlgMa/9lfUqrE7VZ6haNhEAsOyQGM2ICo27Sc8/WzUia+wlqMBfhYzNwrYfimHa2WjE3Dj1GkgsHWTX0ifGm2FBrAmSW4BRC/9H/q7tkN3ixoeepp7Rxizls6HQsJCnFD3dQ="};
     let isUnlocked = false;
 
     function base64ToBytes(b64) {
