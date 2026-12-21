@@ -1245,7 +1245,7 @@
  });
 
 
- const ENCRYPTED_SECRETS = {"salt":"WE30uSsdDW9aP1SqRgLjqQ==","iv":"8mJx3cGfKQcIDNsS","iterations":200000,"ciphertext":"cXkGynAI2mmSTzmJYmRpHUg/n5vT7qoA4WP6r1xPjh9NGcswXwVlXUBgo48N+lfLwFOBFpeoosDioYBLklxc0/u3nPgZ9O2EyL87Un/UEhkUZ08pntmrC/1nVMzXFA5HgTX3S+EwKc4fXemUu8ZJJKJZ32/O3zhb6QOtcn4+UEAnS9PqhhExZvGMJVGEVHHQja9LM9xBHVkjuoY/8UzyZ7AGBnV3uHoXbiMayOAMoYFDVBCiBGdjAHuXRtkeyJvxHWIhHIJrGuV1QpBB+08mH+DZuUZTb0lLTePLnoj3AnWRkBmkf/YlcmVRTr28r3KpoRiLrkFKw9eEDgwAqfOHlgMa/9lfUqrE7VZ6haNhEAsOyQGM2ICo27Sc8/WzUia+wlqMBfhYzNwrYfimHa2WjE3Dj1GkgsHWTX0ifGm2FBrAmSW4BRC/9H/q7tkN3ixoeepp7Rxizls6HQsJCnFD3dQ="};
+ const ENCRYPTED_SECRETS = {"salt":"nyJXKGXxQ9oa1dslBPncqA==","iv":"zhIUCmk3E5nvb8ca","iterations":200000,"ciphertext":"fJyKTffKjFHtY2gZ3CfImMhEP3dbK/6QNZteLbbDkE1J6aj2yLZhG+vsLziEEM9FdUr1TMCurp2EvqIInRVvpcZhwLOaeQYumxTU3n4A09mPXG7GU0gJUHLm0PF0z+j3jRCFW3nN6ac8wIYLZhzaY1JqWfKnA3D9CRu/oKFZLrLpu3KxjtsKTmpSdh6Ayw7M+VBmvnPQXfDKNC6dG78Eqi/yYX9NecRGDN74og6eWlJJgrlh7QafVPpzrFksYyYDEmJG+0oUOmPk7eSbhQJKUH7y2zyb5QtBocbtLv0skp6lqUyjOZBUy6/KQYPBJEbHzyhyYM1fFoVqBAbue0o8jmeWTqjNLnlQ28obMQin/lqMEu2LghBmo/uWrOCH01H8UAaQq9cVORMxa42DPQtcDgjIO4VSp1SMRa9IVfi3T5CGa1/kRysUURtrHHqF+v3Erd33BR4H+rTWCRf1TxiJoM8="};
  let isUnlocked = false;
 
  function base64ToBytes(b64) {
@@ -1333,7 +1333,6 @@
 
  try {
  const secrets = await decryptSecretsWithPassword(password);
- secrets.klook_pickup = atob('SlVCMzA2NTAx');
  document.querySelectorAll('.secret-field').forEach(el => {
  const key = el.getAttribute('data-secret-key');
  if (key && secrets[key] !== undefined) {
