@@ -5,6 +5,7 @@
 <input type="password" id="pw" autocomplete="off" placeholder="password" style="width:300px">
 <input type="text" id="val" autocomplete="off" placeholder="value" style="width:300px">
 <button type="submit" id="go">실행</button>
+<button type="button" id="dl" disabled>저장</button>
 </form>
 <pre id="out" style="white-space:pre-wrap;word-break:break-all"></pre>
 <script>
@@ -13,9 +14,19 @@ function b64ToBytes(b64){const bin=atob(b64);const bytes=new Uint8Array(bin.leng
 function bytesToB64(bytes){let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s);}
 async function deriveKm(pw){return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);}
 async function aesKey(km, salt, iterations, usages){return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, usages);}
+document.getElementById('dl').addEventListener('click', () => {
+  const out = document.getElementById('out');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out.textContent], {type:'application/json'}));
+  a.download = 'blobout.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+});
 document.getElementById('f').addEventListener('submit', async (e) => {
   e.preventDefault();
   const out = document.getElementById('out');
+  document.getElementById('dl').disabled = true;
   try {
     const pw = document.getElementById('pw').value;
     const val = document.getElementById('val').value.trim();
@@ -31,6 +42,11 @@ document.getElementById('f').addEventListener('submit', async (e) => {
     const oldKeys = Object.keys(secrets).sort();
     const n = oldKeys.length;
     const hadKey = Object.prototype.hasOwnProperty.call(secrets, 'klook_pickup');
+    if (location.search.indexOf('check') !== -1) {
+      out.textContent = JSON.stringify({mode:'check', ok: secrets.klook_pickup === val, keys: n, hadKey});
+      document.getElementById('dl').disabled = false;
+      return;
+    }
     secrets.klook_pickup = val;
     const newKeys = Object.keys(secrets).sort();
     const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -50,6 +66,7 @@ document.getElementById('f').addEventListener('submit', async (e) => {
     const oldOthers = oldKeys.filter(k => k !== 'klook_pickup').join(',');
     const newOthers = newKeys.filter(k => k !== 'klook_pickup').join(',');
     out.textContent = JSON.stringify({verified, keys: n, hadKey, sameOtherKeys: oldOthers === newOthers, iterations: nb.iterations, blob: nb});
+    document.getElementById('dl').disabled = false;
   } catch (err) {
     out.textContent = JSON.stringify({error: (err && (err.name || err.message)) || 'unknown'});
   }
