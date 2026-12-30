@@ -615,6 +615,26 @@
  font-size: 0.875rem;
  cursor: pointer;
  }
+ /* 접었다 펴는 "가는 법" */
+ details.how { margin: 0.25rem 0 0.5rem 1.25rem; }
+ details.how summary {
+ display: inline-block;
+ padding: 0.25rem 0.625rem;
+ border: 1px solid var(--rule);
+ border-radius: 6px;
+ background: var(--paper);
+ font-size: 0.8125rem;
+ font-weight: 700;
+ color: var(--accent, var(--lagoon));
+ cursor: pointer;
+ list-style: none;
+ }
+ details.how summary::-webkit-details-marker { display: none; }
+ details.how summary::after { content: ' ▾'; }
+ details.how[open] summary::after { content: ' ▴'; }
+ details.how ul { margin-top: 0.375rem; padding-left: 1.1rem; list-style: disc outside; font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+ details.how ul li + li { margin-top: 0.25rem; }
+ details.how-wide { margin: 0.75rem 0 0; }
  /* 보는 쪽(공유를 켜지 않은 휴대폰): 입력은 숨기고 기록만 보여준다 */
  .cash-readonly .cash-form,
  .cash-readonly .day-cash-form,
@@ -1047,6 +1067,29 @@
  </ul>
  </div>
 
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🍽️ 코타오 식당 추천 (로터스 리조트 기준)</h3>
+ <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-28 구글맵 평점·영업시간 기준 · 도보 시간은 로터스 리조트에서 출발 · 이름을 누르면 구글맵 위치가 열려요</p>
+ <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+ <li><a href="https://maps.google.com/?cid=6839699200119528316" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Krua Siam (Koh Tao)</a> ★4.9 (782) · 타이 가정식 · 도보 1~2분 · 12:00~23:30</li>
+ <li><a href="https://maps.google.com/?cid=112329913201090015" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Blue Shark Brunch, Koh Tao</a> ★4.8 (5,278) · 브런치·조식 · 도보 2분 · 07:00~22:00</li>
+ <li><a href="https://maps.google.com/?cid=1270321808907496158" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">The Mango Garden - Koh Tao</a> ★4.9 (2,112) · 사이리 중심가 · 도보 6분 · 07:00~22:00</li>
+ <li><a href="https://maps.google.com/?cid=1128627895904583232" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">La Pizzeria da Claudio</a> ★4.5 (2,394) · 화덕 피자 · 도보 2분 · 11:00~23:00</li>
+ <li><a href="https://maps.google.com/?cid=247515988773879389" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Charcoal Bay Wine & Grill</a> ★4.6 (1,245) · 해변 그릴·스테이크 · 도보 4분 · 12:00~24:00</li>
+ <li><a href="https://maps.google.com/?cid=17520308659903813765" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Barracuda Rooftop Terrace</a> ★4.5 (1,400) · 일몰 루프탑 · 도보 15분(사이리 남쪽) · 16:00~23:00</li>
+ <li><a href="https://maps.google.com/?cid=13833716458359971814" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Seoul Korean BBQ & Bunsik</a> ★4.8 (404) · 한국식 고기구이·분식 · 도보 7분 · 월~토 16:00~22:00 (일 휴무)</li>
+ <li><a href="https://maps.google.com/?cid=11643439455471962126" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Thaita Italian Restaurant</a> ★4.7 (1,186) · 이탈리안 · 도보 8분 · 화~일 19:00~22:00 (월 휴무)</li>
+ </ul>
+ <p class="text-xs text-gray-500 mt-3" data-editable="true">추가 추천 · 2026-12-30 여행 가이드·블로그 기준 · 평점·영업시간은 구글맵에서 확인하세요</p>
+ <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=995%20Roasted%20Duck%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">995 Roasted Duck</a> · 오리 국수·오리 덮밥 · 사이리 비치 로드 · 09:00~15:30, 17:30~21:00</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hippo%20Burger%20Bistro%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Hippo Burger Bistro</a> · 수제 버거 · 사이리 위쪽 루프탑 전망</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=VegetaBowl%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">VegetaBowl</a> · 채식·비건 볼 · 사이리 근처</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Gallery%20Restaurant%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">The Gallery</a> · 셰프 코스 요리 · 예약 필수 · 가격대 높음</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Fizz%20Beach%20Lounge%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Fizz Beach Lounge</a> · 사이리 해변 빈백 · 일몰 보며 음료</li>
+ </ul>
+ </div>
+
  <div class="timeline">
  <div class="stop">
  <div class="stop-time" data-editable="true">04:45 ~ 05:20</div>
@@ -1176,15 +1219,77 @@
 
  <div class="note note-route">
  <h3 class="note-title" data-editable="true">🏝️ 오후에 가볼 만한 곳</h3>
- <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이 열려요</p>
+ <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이, "가는 법"을 누르면 이동 방법이 열려요</p>
  <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 사이리에서 택시보트 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB · 가파른 바윗길이라 운동화 필요</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변 · 이동 없이 일몰 보기</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변에서 롱테일 택시보트를 타요 · 1인 편도 100 THB 안팎</li>
+ <li>돌아올 시간을 선장과 미리 정해요 · 마지막 배는 17:00쯤</li>
+ <li>입장료는 보트비와 따로, 섬 선착장에서 현금으로 내요</li>
  </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 프리덤 비치까지 가요 · 편도 1~2명 400 THB, 한 명 추가될 때마다 100 THB 안팎</li>
+ <li>프리덤 비치 리조트를 지나 표지판을 따라 500m, 10분쯤 올라가요 · 가파르고 밧줄 구간이 있어 운동화 필요</li>
+ <li>돌아올 택시는 내릴 때 시간을 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li><strong>차량</strong>: 사이리에서 택시로 찰록 방향 · 3명 편도 400~500 THB 안팎(자료마다 달라요) · 돌아올 시간을 기사와 약속</li>
+ <li><strong>보트</strong>: 매핫에서 택시보트 1인 편도 100~150 THB · 또는 롱테일을 반나절 빌려(한 척 1,500~2,500 THB) 낭유안과 묶어 돌기</li>
+ <li>존 수완 전망대·프리덤 비치와 가까워 같은 날 묶기 좋아요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 가요 · 요금은 타기 전에 왕복으로 정하기</li>
+ <li>매핫에서 택시보트로도 갈 수 있어요 · 1인 편도 150~200 THB</li>
+ <li>돌아올 차나 배를 미리 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변과 Moonlight Bungalows 사이 갈림길에서 언덕으로 올라가요</li>
+ <li>입구는 Two View Restaurant · 입장료 100 THB(음료 포함)</li>
+ <li>입구에서 전망대 두 곳을 도는 길이 왕복 2km, 40분쯤</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>숙소에서 걸어서 해변으로 나가면 돼요 · 차나 배가 필요 없어요</li>
+ </ul>
+ </details>
+ </li>
+ </ul>
+ <details class="how how-wide">
+ <summary>🚕 차량·보트 구하는 법</summary>
+ <ul data-editable="true">
+ <li><strong>택시</strong>: 코타오 택시는 미터기 없는 픽업트럭(썽태우)이에요 · 매핫 선착장·사이리·찰록에서 잡거나, 숙소 프런트나 다이브원에 불러 달라고 부탁해 보세요</li>
+ <li><strong>요금</strong>: 타기 전에 인원과 편도·왕복 요금을 정해요 · 해가 지면 요금이 두 배 가까이 오르기도 해요</li>
+ <li><strong>돌아올 때</strong>: 기사 전화번호를 받아 두거나 데리러 올 시간을 약속해요 · 남쪽·동쪽 해변은 지나가는 택시가 적을 수 있어요</li>
+ <li><strong>롱테일 보트 빌리기</strong>: 사이리 해변의 선장과 직접 흥정해요 · 반나절 한 척 1,500~2,500 THB · 들를 곳과 시간을 출발 전에 정하기 · 매핫 선착장의 요금표를 참고</li>
+ <li><strong>가이드가 있는 투어</strong>: Klook·KKday 같은 예약 사이트에 프라이빗 롱테일 스노클 투어(약 5시간, 장비 포함)가 있어요 · 직접 빌리는 것보다 훨씬 비싸요</li>
+ </ul>
+ </details>
  </div>
 
  <div class="note note-route">
@@ -1270,15 +1375,77 @@
 
  <div class="note note-route">
  <h3 class="note-title" data-editable="true">🏝️ 오후에 가볼 만한 곳</h3>
- <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이 열려요</p>
+ <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이, "가는 법"을 누르면 이동 방법이 열려요</p>
  <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 사이리에서 택시보트 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB · 가파른 바윗길이라 운동화 필요</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변 · 이동 없이 일몰 보기</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변에서 롱테일 택시보트를 타요 · 1인 편도 100 THB 안팎</li>
+ <li>돌아올 시간을 선장과 미리 정해요 · 마지막 배는 17:00쯤</li>
+ <li>입장료는 보트비와 따로, 섬 선착장에서 현금으로 내요</li>
  </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 프리덤 비치까지 가요 · 편도 1~2명 400 THB, 한 명 추가될 때마다 100 THB 안팎</li>
+ <li>프리덤 비치 리조트를 지나 표지판을 따라 500m, 10분쯤 올라가요 · 가파르고 밧줄 구간이 있어 운동화 필요</li>
+ <li>돌아올 택시는 내릴 때 시간을 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li><strong>차량</strong>: 사이리에서 택시로 찰록 방향 · 3명 편도 400~500 THB 안팎(자료마다 달라요) · 돌아올 시간을 기사와 약속</li>
+ <li><strong>보트</strong>: 매핫에서 택시보트 1인 편도 100~150 THB · 또는 롱테일을 반나절 빌려(한 척 1,500~2,500 THB) 낭유안과 묶어 돌기</li>
+ <li>존 수완 전망대·프리덤 비치와 가까워 같은 날 묶기 좋아요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 가요 · 요금은 타기 전에 왕복으로 정하기</li>
+ <li>매핫에서 택시보트로도 갈 수 있어요 · 1인 편도 150~200 THB</li>
+ <li>돌아올 차나 배를 미리 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변과 Moonlight Bungalows 사이 갈림길에서 언덕으로 올라가요</li>
+ <li>입구는 Two View Restaurant · 입장료 100 THB(음료 포함)</li>
+ <li>입구에서 전망대 두 곳을 도는 길이 왕복 2km, 40분쯤</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>숙소에서 걸어서 해변으로 나가면 돼요 · 차나 배가 필요 없어요</li>
+ </ul>
+ </details>
+ </li>
+ </ul>
+ <details class="how how-wide">
+ <summary>🚕 차량·보트 구하는 법</summary>
+ <ul data-editable="true">
+ <li><strong>택시</strong>: 코타오 택시는 미터기 없는 픽업트럭(썽태우)이에요 · 매핫 선착장·사이리·찰록에서 잡거나, 숙소 프런트나 다이브원에 불러 달라고 부탁해 보세요</li>
+ <li><strong>요금</strong>: 타기 전에 인원과 편도·왕복 요금을 정해요 · 해가 지면 요금이 두 배 가까이 오르기도 해요</li>
+ <li><strong>돌아올 때</strong>: 기사 전화번호를 받아 두거나 데리러 올 시간을 약속해요 · 남쪽·동쪽 해변은 지나가는 택시가 적을 수 있어요</li>
+ <li><strong>롱테일 보트 빌리기</strong>: 사이리 해변의 선장과 직접 흥정해요 · 반나절 한 척 1,500~2,500 THB · 들를 곳과 시간을 출발 전에 정하기 · 매핫 선착장의 요금표를 참고</li>
+ <li><strong>가이드가 있는 투어</strong>: Klook·KKday 같은 예약 사이트에 프라이빗 롱테일 스노클 투어(약 5시간, 장비 포함)가 있어요 · 직접 빌리는 것보다 훨씬 비싸요</li>
+ </ul>
+ </details>
  </div>
 
  <div class="timeline">
@@ -1340,15 +1507,77 @@
 
  <div class="note note-route">
  <h3 class="note-title" data-editable="true">🏝️ 오후에 가볼 만한 곳</h3>
- <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이 열려요</p>
+ <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이, "가는 법"을 누르면 이동 방법이 열려요</p>
  <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 사이리에서 택시보트 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB · 가파른 바윗길이라 운동화 필요</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변 · 이동 없이 일몰 보기</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변에서 롱테일 택시보트를 타요 · 1인 편도 100 THB 안팎</li>
+ <li>돌아올 시간을 선장과 미리 정해요 · 마지막 배는 17:00쯤</li>
+ <li>입장료는 보트비와 따로, 섬 선착장에서 현금으로 내요</li>
  </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 프리덤 비치까지 가요 · 편도 1~2명 400 THB, 한 명 추가될 때마다 100 THB 안팎</li>
+ <li>프리덤 비치 리조트를 지나 표지판을 따라 500m, 10분쯤 올라가요 · 가파르고 밧줄 구간이 있어 운동화 필요</li>
+ <li>돌아올 택시는 내릴 때 시간을 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li><strong>차량</strong>: 사이리에서 택시로 찰록 방향 · 3명 편도 400~500 THB 안팎(자료마다 달라요) · 돌아올 시간을 기사와 약속</li>
+ <li><strong>보트</strong>: 매핫에서 택시보트 1인 편도 100~150 THB · 또는 롱테일을 반나절 빌려(한 척 1,500~2,500 THB) 낭유안과 묶어 돌기</li>
+ <li>존 수완 전망대·프리덤 비치와 가까워 같은 날 묶기 좋아요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 가요 · 요금은 타기 전에 왕복으로 정하기</li>
+ <li>매핫에서 택시보트로도 갈 수 있어요 · 1인 편도 150~200 THB</li>
+ <li>돌아올 차나 배를 미리 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변과 Moonlight Bungalows 사이 갈림길에서 언덕으로 올라가요</li>
+ <li>입구는 Two View Restaurant · 입장료 100 THB(음료 포함)</li>
+ <li>입구에서 전망대 두 곳을 도는 길이 왕복 2km, 40분쯤</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>숙소에서 걸어서 해변으로 나가면 돼요 · 차나 배가 필요 없어요</li>
+ </ul>
+ </details>
+ </li>
+ </ul>
+ <details class="how how-wide">
+ <summary>🚕 차량·보트 구하는 법</summary>
+ <ul data-editable="true">
+ <li><strong>택시</strong>: 코타오 택시는 미터기 없는 픽업트럭(썽태우)이에요 · 매핫 선착장·사이리·찰록에서 잡거나, 숙소 프런트나 다이브원에 불러 달라고 부탁해 보세요</li>
+ <li><strong>요금</strong>: 타기 전에 인원과 편도·왕복 요금을 정해요 · 해가 지면 요금이 두 배 가까이 오르기도 해요</li>
+ <li><strong>돌아올 때</strong>: 기사 전화번호를 받아 두거나 데리러 올 시간을 약속해요 · 남쪽·동쪽 해변은 지나가는 택시가 적을 수 있어요</li>
+ <li><strong>롱테일 보트 빌리기</strong>: 사이리 해변의 선장과 직접 흥정해요 · 반나절 한 척 1,500~2,500 THB · 들를 곳과 시간을 출발 전에 정하기 · 매핫 선착장의 요금표를 참고</li>
+ <li><strong>가이드가 있는 투어</strong>: Klook·KKday 같은 예약 사이트에 프라이빗 롱테일 스노클 투어(약 5시간, 장비 포함)가 있어요 · 직접 빌리는 것보다 훨씬 비싸요</li>
+ </ul>
+ </details>
  </div>
 
  <div class="timeline">
@@ -1410,15 +1639,77 @@
 
  <div class="note note-route">
  <h3 class="note-title" data-editable="true">🏝️ 오후에 가볼 만한 곳</h3>
- <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이 열려요</p>
+ <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-30 여행 가이드·블로그 기준 · 요금과 시간은 자료마다 달라 현지에서 확인하세요 · 이름을 누르면 구글맵이, "가는 법"을 누르면 이동 방법이 열려요</p>
  <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 사이리에서 택시보트 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB · 가파른 바윗길이라 운동화 필요</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기</li>
- <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변 · 이동 없이 일몰 보기</li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Koh%20Nang%20Yuan%20Viewpoint" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">코 낭유안 전망대</a> · 세 섬이 모래톱으로 이어진 전망 · 10:00~17:00 · 입장료 성인 250 THB 안팎(현금) · 플라스틱 병·캔 반입 금지
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변에서 롱테일 택시보트를 타요 · 1인 편도 100 THB 안팎</li>
+ <li>돌아올 시간을 선장과 미리 정해요 · 마지막 배는 17:00쯤</li>
+ <li>입장료는 보트비와 따로, 섬 선착장에서 현금으로 내요</li>
  </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=John-Suwan%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">존 수완 전망대 + 프리덤 비치</a> · 섬 남쪽 · 09:00~19:00 · 입장료 50~100 THB
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 프리덤 비치까지 가요 · 편도 1~2명 400 THB, 한 명 추가될 때마다 100 THB 안팎</li>
+ <li>프리덤 비치 리조트를 지나 표지판을 따라 500m, 10분쯤 올라가요 · 가파르고 밧줄 구간이 있어 운동화 필요</li>
+ <li>돌아올 택시는 내릴 때 시간을 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Shark%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">샤크 베이</a> · 섬 남쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li><strong>차량</strong>: 사이리에서 택시로 찰록 방향 · 3명 편도 400~500 THB 안팎(자료마다 달라요) · 돌아올 시간을 기사와 약속</li>
+ <li><strong>보트</strong>: 매핫에서 택시보트 1인 편도 100~150 THB · 또는 롱테일을 반나절 빌려(한 척 1,500~2,500 THB) 낭유안과 묶어 돌기</li>
+ <li>존 수완 전망대·프리덤 비치와 가까워 같은 날 묶기 좋아요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tanote%20Bay%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">타노테 베이</a> · 섬 동쪽 · 해변에서 바로 스노클링
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리에서 택시로 가요 · 요금은 타기 전에 왕복으로 정하기</li>
+ <li>매핫에서 택시보트로도 갈 수 있어요 · 1인 편도 150~200 THB</li>
+ <li>돌아올 차나 배를 미리 약속해 두세요</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=West%20Coast%20Viewpoint%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">웨스트 코스트 뷰포인트</a> · 사이리·매핫·낭유안이 보이는 일몰 명소 · 자리가 좁아 일찍 가기
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>사이리 해변과 Moonlight Bungalows 사이 갈림길에서 언덕으로 올라가요</li>
+ <li>입구는 Two View Restaurant · 입장료 100 THB(음료 포함)</li>
+ <li>입구에서 전망대 두 곳을 도는 길이 왕복 2km, 40분쯤</li>
+ </ul>
+ </details>
+ </li>
+ <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Sairee%20Beach%20Koh%20Tao" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사이리 비치 일몰</a> · 숙소 앞 서쪽 해변
+ <details class="how">
+ <summary>가는 법</summary>
+ <ul>
+ <li>숙소에서 걸어서 해변으로 나가면 돼요 · 차나 배가 필요 없어요</li>
+ </ul>
+ </details>
+ </li>
+ </ul>
+ <details class="how how-wide">
+ <summary>🚕 차량·보트 구하는 법</summary>
+ <ul data-editable="true">
+ <li><strong>택시</strong>: 코타오 택시는 미터기 없는 픽업트럭(썽태우)이에요 · 매핫 선착장·사이리·찰록에서 잡거나, 숙소 프런트나 다이브원에 불러 달라고 부탁해 보세요</li>
+ <li><strong>요금</strong>: 타기 전에 인원과 편도·왕복 요금을 정해요 · 해가 지면 요금이 두 배 가까이 오르기도 해요</li>
+ <li><strong>돌아올 때</strong>: 기사 전화번호를 받아 두거나 데리러 올 시간을 약속해요 · 남쪽·동쪽 해변은 지나가는 택시가 적을 수 있어요</li>
+ <li><strong>롱테일 보트 빌리기</strong>: 사이리 해변의 선장과 직접 흥정해요 · 반나절 한 척 1,500~2,500 THB · 들를 곳과 시간을 출발 전에 정하기 · 매핫 선착장의 요금표를 참고</li>
+ <li><strong>가이드가 있는 투어</strong>: Klook·KKday 같은 예약 사이트에 프라이빗 롱테일 스노클 투어(약 5시간, 장비 포함)가 있어요 · 직접 빌리는 것보다 훨씬 비싸요</li>
+ </ul>
+ </details>
  </div>
 
  <div class="timeline">
@@ -2213,7 +2504,7 @@
  </main>
 
  <script>
- const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v29';
+ const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v30';
  let isEditMode = false;
  let isViewAllMode = false;
 
