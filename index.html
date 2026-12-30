@@ -2616,7 +2616,7 @@
  box.querySelector('.cash-summary').textContent =
  '계획 ' + fmtThb(day.plan) + ' THB 중 ' + fmtThb(spent) + ' 사용, '
  + (left < 0 ? '계획보다 ' + fmtThb(-left) + ' 더 씀' : '남은 계획 ' + fmtThb(left))
- + ' (전체 남은 현금 ' + fmtThb(t.remaining) + ')';
+ + ' (전체 남은 현금 ' + fmtThb(!shareToken() && sharedBalance ? sharedBalance.remaining : t.remaining) + ')';
 
  const fixed = box.querySelector('.cash-fixed');
  fixed.textContent = '';
@@ -2792,7 +2792,7 @@
  } catch (e2) {}
  }
  if (found && (!sharedBalance || found.updatedAt >= sharedBalance.updatedAt)) sharedBalance = found;
- renderShare();
+ renderCash();
  // 올리는 휴대폰: 올리지 못한 변경이 있거나 서버 숫자가 다르면 다시 올린다
  if (shareToken() && (isSharePending() || !found || found.remaining !== Math.round(cashTotals().remaining))) {
  uploadSharedBalance(0);
@@ -2869,9 +2869,11 @@
  } else if (sharedBalance) {
  // 보는 쪽: 맨 위 숫자는 공유된 잔액으로 보여준다
  status.textContent = shareMessage || '가족이 공유한 잔액을 보고 있습니다.';
- line.textContent = '가족이 공유한 잔액: ' + fmtThb(sharedBalance.remaining) + ' THB (' + stamp + ' 기준). 아래 숫자는 이 휴대폰에서 직접 기록한 값입니다.';
+ line.textContent = '가족이 공유한 잔액: ' + fmtThb(sharedBalance.remaining) + ' THB (' + stamp + ' 기준). 아래 계산과 기록은 이 휴대폰에서 직접 입력한 것만 보여줍니다.';
  line.classList.remove('hidden');
- chipLabel.textContent = '남은 현금 (' + stamp + ' 공유)';
+ chipLabel.textContent = '남은 현금';
+ document.getElementById('cashRemaining').textContent = fmtThb(sharedBalance.remaining);
+ document.getElementById('cashRemainingLine').classList.toggle('is-short', sharedBalance.remaining < 0);
  document.getElementById('cashChipAmount').textContent = fmtThb(sharedBalance.remaining);
  document.getElementById('cashChip').classList.toggle('is-short', sharedBalance.remaining < 0);
  } else {
@@ -2926,11 +2928,11 @@
  if (shareToken() && isSharePending()) uploadSharedBalance(0);
  });
  document.addEventListener('visibilitychange', () => {
- if (document.visibilityState === 'visible' && Date.now() - shareLastFetch > 60000) fetchSharedBalance();
+ if (document.visibilityState === 'visible' && Date.now() - shareLastFetch > 20000) fetchSharedBalance();
  });
  setInterval(() => {
  if (document.visibilityState === 'visible' && !shareToken()) fetchSharedBalance();
- }, 180000);
+ }, 90000);
 
  function openCashTracker() {
  switchTab('budget');
