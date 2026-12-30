@@ -630,7 +630,6 @@
  .cash-fixed .cash-amt.is-in { color: #0b6b3a; }
  .cash-fixed .is-done .cash-what { color: var(--muted); text-decoration: line-through; }
  .cash-hint { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
- .day-cash + .day-cash { margin-top: 1rem; }
  .day-cash {
  margin-top: 2.5rem;
  padding: 1.25rem;
@@ -816,9 +815,21 @@
  <span class="tab-date">13<small>수</small></span>
  <span class="tab-label">코타오 이동</span>
  </button>
- <button type="button" data-tab="day3-6" data-place="tao" onclick="switchTab('day3-6')" class="tab-btn" aria-label="1월 14–17일 다이빙">
- <span class="tab-date">14–17</span>
- <span class="tab-label">다이빙</span>
+ <button type="button" data-tab="day3" data-place="tao" onclick="switchTab('day3')" class="tab-btn" aria-label="1월 14일 다이빙 1일차">
+ <span class="tab-date">14<small>목</small></span>
+ <span class="tab-label">다이빙 1</span>
+ </button>
+ <button type="button" data-tab="day4" data-place="tao" onclick="switchTab('day4')" class="tab-btn" aria-label="1월 15일 다이빙 2일차">
+ <span class="tab-date">15<small>금</small></span>
+ <span class="tab-label">다이빙 2</span>
+ </button>
+ <button type="button" data-tab="day5" data-place="tao" onclick="switchTab('day5')" class="tab-btn" aria-label="1월 16일 다이빙 3일차">
+ <span class="tab-date">16<small>토</small></span>
+ <span class="tab-label">다이빙 3</span>
+ </button>
+ <button type="button" data-tab="day6" data-place="tao" onclick="switchTab('day6')" class="tab-btn" aria-label="1월 17일 다이빙 4일차">
+ <span class="tab-date">17<small>일</small></span>
+ <span class="tab-label">다이빙 4</span>
  </button>
  <button type="button" data-tab="day7" data-place="bkk" onclick="switchTab('day7')" class="tab-btn" aria-label="1월 18일 사톤 복귀">
  <span class="tab-date">18<small>월</small></span>
@@ -1126,17 +1137,17 @@
  </section>
 
  <!-- ==================== DAY 3~6 ==================== -->
- <section id="day3-6" data-place="tao" class="tab-panel">
+ <section id="day3" data-place="tao" class="tab-panel">
  <div class="day-head">
- <h2 class="day-title" data-editable="true">[DAY 3 ~ DAY 6] 코타오 스쿠버다이빙 일정 (2027. 01. 14 목 ~ 01. 17 일)</h2>
- <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양 (4일간)</p>
+ <h2 class="day-title" data-editable="true">[DAY 3] 코타오 다이빙 1일차 (2027. 01. 14 목요일)</h2>
+ <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양 · 4일 중 첫날</p>
  </div>
 
  <div class="note note-cash">
- <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1일 1,100 THB × 4일 = 4,400 THB</h3>
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1,100 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>하루 1,100 THB</strong> 500바트 2장 + 100바트 1장 · 점심·저녁·간식·편의점</li>
- <li><strong>4일 합계</strong> 4,400 THB · 팁·썽태우는 예비 봉투에서 꺼내요</li>
+ <li><strong>다이빙 4일 합계</strong> 4,400 THB (하루 1,100 THB) · 팁·썽태우는 예비 봉투에서 꺼내요</li>
  </ul>
  </div>
 
@@ -1181,14 +1192,13 @@
 
  <div class="timeline">
  <div class="stop">
- <div class="stop-time" data-editable="true">DAY 3 ~ 6<br>(01/14 ~ 01/17)</div>
+ <div class="stop-time" data-editable="true">01/14 (목)<br>시간 미정</div>
  <div>
- <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 및 가족 자유 휴양</h3>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 1일차 및 자유 휴양</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>4일 다이빙 구성</strong>: 하루는 <strong>세일락(Sail Rock) 트립</strong> · 나머지 3일 중 2일은 <strong>오전 2다이빙</strong>, 1일은 <strong>오전 2다이빙 + 야간 1다이빙</strong> (춤폰 피나클, 낭유안 인근 등)</li>
- <li>어느 날 어떤 구성이 될지는 <strong>현장(다이브원)에서 정해짐</strong> — 날짜별 배정은 가서 확인</li>
+ <li><strong>이 날 구성</strong>: 현장(다이브원)에서 정해지면 여기에 적어요</li>
  <li>다이빙 종료 후 사이리 비치 카페, 야시장 먹거리, 타이 마사지 등 여유로운 자유 일정</li>
- <li><strong>장비 반납 (01/17 일요일 오후)</strong>: 마지막 다이빙 후 렌탈 장비 반납 · 잔금(예약금 제외 <strong>약 30,700 THB</strong>)과 숙박비는 1/18 체크아웃 때 현금 정산</li>
  </ul>
  <div class="callout callout-plain" data-editable="true">
  <strong>🤿 코타오 다이빙 &amp; 통신 팁:</strong> 육상 및 근해 포인트에서는 AIS/True 통신망이 안정적이며, 외해(춤폰·세일락) 이동 시에는 일시적으로 신호가 약해질 수 있습니다. 마지막 다이빙 종료 후 귀국/방콕 복귀 비행까지 최소 24시간 이상 수면 휴식 시간이 확보되어 안전합니다.
@@ -1199,8 +1209,111 @@
  
  <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
  <div class="day-cash" data-cash-day="day3"></div>
+ </section>
+
+ <section id="day4" data-place="tao" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 4] 코타오 다이빙 2일차 (2027. 01. 15 금요일)</h2>
+ <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양</p>
+ </div>
+
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1,100 THB</h3>
+ <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
+ <li><strong>하루 1,100 THB</strong> 500바트 2장 + 100바트 1장 · 점심·저녁·간식·편의점</li>
+ <li>팁·썽태우는 예비 봉투에서 꺼내요</li>
+ </ul>
+ </div>
+
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">01/15 (금)<br>시간 미정</div>
+ <div>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 2일차 및 자유 휴양</h3>
+ <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+ <li><strong>이 날 구성</strong>: 현장(다이브원)에서 정해지면 여기에 적어요</li>
+ <li>4일 중 하루는 <strong>세일락(Sail Rock) 트립</strong>, 2일은 <strong>오전 2다이빙</strong>, 1일은 <strong>오전 2다이빙 + 야간 1다이빙</strong></li>
+ <li>다이빙 종료 후 사이리 비치 카페, 야시장 먹거리, 타이 마사지 등 여유로운 자유 일정</li>
+ </ul>
+ <div class="callout callout-plain">
+ 식당 추천과 다이빙 패키지 내역은 <button type="button" class="text-accent font-bold underline" onclick="switchTab('day3')">14일 탭</button>에 있어요.
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
  <div class="day-cash" data-cash-day="day4"></div>
+ </section>
+
+ <section id="day5" data-place="tao" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 5] 코타오 다이빙 3일차 (2027. 01. 16 토요일)</h2>
+ <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양</p>
+ </div>
+
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1,100 THB</h3>
+ <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
+ <li><strong>하루 1,100 THB</strong> 500바트 2장 + 100바트 1장 · 점심·저녁·간식·편의점</li>
+ <li>팁·썽태우는 예비 봉투에서 꺼내요</li>
+ </ul>
+ </div>
+
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">01/16 (토)<br>시간 미정</div>
+ <div>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 3일차 및 자유 휴양</h3>
+ <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+ <li><strong>이 날 구성</strong>: 현장(다이브원)에서 정해지면 여기에 적어요</li>
+ <li>4일 중 하루는 <strong>세일락(Sail Rock) 트립</strong>, 2일은 <strong>오전 2다이빙</strong>, 1일은 <strong>오전 2다이빙 + 야간 1다이빙</strong></li>
+ <li>다이빙 종료 후 사이리 비치 카페, 야시장 먹거리, 타이 마사지 등 여유로운 자유 일정</li>
+ </ul>
+ <div class="callout callout-plain">
+ 식당 추천과 다이빙 패키지 내역은 <button type="button" class="text-accent font-bold underline" onclick="switchTab('day3')">14일 탭</button>에 있어요.
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
  <div class="day-cash" data-cash-day="day5"></div>
+ </section>
+
+ <section id="day6" data-place="tao" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 6] 코타오 다이빙 4일차 (2027. 01. 17 일요일)</h2>
+ <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양 · 마지막 다이빙, 장비 반납</p>
+ </div>
+
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1,100 THB</h3>
+ <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
+ <li><strong>하루 1,100 THB</strong> 500바트 2장 + 100바트 1장 · 점심·저녁·간식·편의점</li>
+ <li>팁·썽태우는 예비 봉투에서 꺼내요</li>
+ </ul>
+ </div>
+
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">01/17 (일)<br>시간 미정</div>
+ <div>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 4일차 및 자유 휴양</h3>
+ <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
+ <li><strong>이 날 구성</strong>: 현장(다이브원)에서 정해지면 여기에 적어요</li>
+ <li>4일 중 하루는 <strong>세일락(Sail Rock) 트립</strong>, 2일은 <strong>오전 2다이빙</strong>, 1일은 <strong>오전 2다이빙 + 야간 1다이빙</strong></li>
+ <li>다이빙 종료 후 사이리 비치 카페, 야시장 먹거리, 타이 마사지 등 여유로운 자유 일정</li>
+ <li><strong>장비 반납 (01/17 일요일 오후)</strong>: 마지막 다이빙 후 렌탈 장비 반납 · 잔금(예약금 제외 <strong>약 30,700 THB</strong>)과 숙박비는 1/18 체크아웃 때 현금 정산</li>
+ </ul>
+ <div class="callout callout-plain">
+ 식당 추천과 다이빙 패키지 내역은 <button type="button" class="text-accent font-bold underline" onclick="switchTab('day3')">14일 탭</button>에 있어요.
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
  <div class="day-cash" data-cash-day="day6"></div>
  </section>
 
@@ -1974,7 +2087,7 @@
  </main>
 
  <script>
- const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v27';
+ const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v28';
  let isEditMode = false;
  let isViewAllMode = false;
 
@@ -1998,18 +2111,11 @@
  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
  const byDate = {
  '2027-01-12': 'day1', '2027-01-13': 'day2',
- '2027-01-14': 'day3-6', '2027-01-15': 'day3-6', '2027-01-16': 'day3-6', '2027-01-17': 'day3-6',
+ '2027-01-14': 'day3', '2027-01-15': 'day4', '2027-01-16': 'day5', '2027-01-17': 'day6',
  '2027-01-18': 'day7', '2027-01-19': 'day8', '2027-01-20': 'day9',
  '2027-01-21': 'day10', '2027-01-22': 'day10'
  };
  return byDate[today] || 'day1';
- }
-
- // 지출 기록용 날짜: 다이빙 4일은 한 탭이지만 기록은 날짜별로 나눈다
- function cashDayForToday() {
- const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
- const diveDays = { '2027-01-14': 'day3', '2027-01-15': 'day4', '2027-01-16': 'day5', '2027-01-17': 'day6' };
- return diveDays[today] || tabForToday();
  }
 
  function switchTab(targetId) {
@@ -2372,10 +2478,10 @@
  const CASH_PLAN = [
  { id: 'day1', label: '1/12 방콕 도착', plan: 500 },
  { id: 'day2', label: '1/13 코타오 이동', plan: 1860 },
- { id: 'day3', label: '1/14 다이빙', title: '1/14 (목) 지출', plan: 1100 },
- { id: 'day4', label: '1/15 다이빙', title: '1/15 (금) 지출', plan: 1100 },
- { id: 'day5', label: '1/16 다이빙', title: '1/16 (토) 지출', plan: 1100 },
- { id: 'day6', label: '1/17 다이빙', title: '1/17 (일) 지출', plan: 1100 },
+ { id: 'day3', label: '1/14 다이빙', plan: 1100 },
+ { id: 'day4', label: '1/15 다이빙', plan: 1100 },
+ { id: 'day5', label: '1/16 다이빙', plan: 1100 },
+ { id: 'day6', label: '1/17 다이빙', plan: 1100 },
  { id: 'day7', label: '1/18 사톤 복귀', plan: 43700 },
  { id: 'day8', label: '1/19 적십자 축제', plan: 2000 },
  { id: 'day9', label: '1/20 왕궁·아이콘', plan: 3100 },
@@ -2500,7 +2606,7 @@
  opt.textContent = d.label;
  daySelect.appendChild(opt);
  });
- daySelect.value = cashDayForToday();
+ daySelect.value = tabForToday();
  }
 
  // 정해진 지출 체크리스트 (체크 상태는 기록에서 읽는다: 기록을 삭제하면 체크도 풀린다)
@@ -2618,7 +2724,7 @@
  if (!box.querySelector('form')) {
  box.textContent = '';
  const h = document.createElement('h3');
- h.textContent = day.title || '오늘 지출';
+ h.textContent = '오늘 지출';
  const fixed = document.createElement('ul');
  fixed.className = 'cash-fixed';
  const form = document.createElement('form');
