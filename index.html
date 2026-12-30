@@ -620,6 +620,7 @@
  .cash-readonly .day-cash-form,
  .cash-readonly .cash-del,
  .cash-readonly .cash-foot,
+ .cash-readonly .day-cash .cash-fixed,
  .cash-readonly .cash-hint,
  .cash-readonly #cashOtherTitle { display: none; }
  .cash-readonly .cash-fixed label,
@@ -2602,7 +2603,7 @@
  if (!box.querySelector('form')) {
  box.textContent = '';
  const h = document.createElement('h3');
- h.textContent = '이 날 쓴 돈';
+ h.textContent = '오늘 지출';
  const summary = document.createElement('p');
  summary.className = 'cash-summary';
  const fixed = document.createElement('ul');
