@@ -173,8 +173,6 @@
  border-bottom: 1px solid var(--rule);
  }
  #tabNav {
- max-width: 60rem;
- margin: 0 auto;
  display: flex;
  overflow-x: auto;
  padding: 0 0.5rem;
@@ -480,6 +478,162 @@
  cursor: text;
  user-select: text;
  }
+
+ /* ---------- 남은 현금 ---------- */
+ .tabbar-inner {
+ max-width: 60rem;
+ margin: 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ }
+ .tabbar-inner #tabNav { flex: 1 1 100%; min-width: 0; margin: 0; }
+ .cash-chip {
+ flex: 1 1 100%;
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: 0.5rem;
+ padding: 0.375rem 1.125rem;
+ border: 0;
+ border-top: 1px solid var(--rule);
+ background: var(--marigold-wash);
+ color: var(--ink);
+ font-size: 0.8125rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .cash-chip strong { font-family: var(--display); font-weight: 400; font-size: 1.125rem; }
+ .cash-chip.is-short { background: #ffe3ec; color: var(--taxi-ink); }
+ @media (min-width: 900px) {
+ .tabbar-inner { flex-wrap: nowrap; padding-right: 1.5rem; }
+ .tabbar-inner #tabNav { flex: 1 1 0; }
+ .cash-chip {
+ flex: none;
+ padding: 0.375rem 0.75rem;
+ border: 0;
+ border-left: 6px solid var(--marigold);
+ }
+ .cash-chip.is-short { border-left-color: var(--taxi); }
+ }
+ .cash {
+ margin-bottom: 2rem;
+ padding: 1.25rem;
+ background: var(--card);
+ border-top: 4px solid var(--marigold);
+ }
+ .cash h2 { font-weight: 700; font-size: 1rem; }
+ .cash-remaining {
+ margin-top: 0.25rem;
+ font-family: var(--display);
+ font-size: clamp(2.75rem, 12vw, 4.5rem);
+ line-height: 1;
+ color: var(--ink);
+ }
+ .cash-remaining small { font-size: 0.35em; margin-left: 0.25rem; color: var(--muted); }
+ .cash-remaining.is-short { color: var(--taxi-ink); }
+ .cash-summary { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+ .cash-form {
+ margin-top: 0.75rem;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 0.75rem;
+ }
+ .cash-form label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink); }
+ .cash-form .cash-wide { grid-column: 1 / -1; }
+ .cash-form select,
+ .cash-form input,
+ .cash-foot input {
+ display: block;
+ width: 100%;
+ margin-top: 0.25rem;
+ padding: 0.5rem 0.625rem;
+ border: 1.5px solid var(--muted);
+ border-radius: 6px;
+ background: #ffffff;
+ color: var(--ink);
+ font: inherit;
+ font-size: 1rem;
+ font-weight: 400;
+ }
+ .cash-add {
+ grid-column: 1 / -1;
+ padding: 0.75rem;
+ border: 0;
+ border-radius: 6px;
+ background: var(--gulf);
+ color: #ffffff;
+ font-size: 0.9375rem;
+ font-weight: 700;
+ cursor: pointer;
+ }
+ .cash-error { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 600; color: var(--taxi-ink); }
+ @media (min-width: 640px) {
+ .cash-form { grid-template-columns: 9rem 11rem 8rem 1fr; align-items: end; }
+ .cash-form .cash-wide { grid-column: auto; }
+ }
+ .cash h3 { margin-top: 1.5rem; font-weight: 700; font-size: 0.9375rem; }
+ .cash-table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; font-size: 0.875rem; }
+ .cash-table th,
+ .cash-table td { padding: 0.5rem 0.375rem; text-align: right; border-bottom: 1px solid var(--rule); }
+ .cash-table th:first-child,
+ .cash-table td:first-child { text-align: left; }
+ .cash-table thead th { border-bottom: 2px solid var(--ink); font-weight: 700; }
+ .cash-table tfoot td { font-weight: 700; border-bottom: 0; }
+ .cash-table .is-over { color: var(--taxi-ink); font-weight: 700; }
+ .cash-list { margin-top: 0.5rem; list-style: none; }
+ .cash-list li {
+ display: grid;
+ grid-template-columns: 1fr auto auto;
+ gap: 0.75rem;
+ align-items: center;
+ padding: 0.5rem 0;
+ border-bottom: 1px solid var(--rule);
+ font-size: 0.875rem;
+ }
+ .cash-list .cash-when { display: block; font-size: 0.75rem; color: var(--muted); }
+ .cash-list .cash-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ .cash-list .cash-amt.is-in { color: #0b6b3a; }
+ .cash-del {
+ padding: 0.25rem 0.5rem;
+ border: 1px solid var(--rule);
+ border-radius: 6px;
+ background: none;
+ color: var(--muted);
+ font-size: 0.75rem;
+ cursor: pointer;
+ }
+ .cash-fixed { margin-top: 0.5rem; list-style: none; }
+ .cash-fixed label {
+ display: grid;
+ grid-template-columns: auto 1fr auto;
+ gap: 0.75rem;
+ align-items: center;
+ min-height: 2.75rem;
+ padding: 0.375rem 0;
+ border-bottom: 1px solid var(--rule);
+ font-size: 0.875rem;
+ cursor: pointer;
+ }
+ .cash-fixed input { width: 1.375rem; height: 1.375rem; accent-color: var(--gulf); cursor: pointer; }
+ .cash-fixed .cash-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ .cash-fixed .cash-amt.is-in { color: #0b6b3a; }
+ .cash-fixed .is-done .cash-what { color: var(--muted); text-decoration: line-through; }
+ .cash-hint { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+ .cash-empty { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+ .cash-foot {
+ margin-top: 1.5rem;
+ padding-top: 1rem;
+ border-top: 1px solid var(--rule);
+ display: flex;
+ flex-wrap: wrap;
+ align-items: end;
+ justify-content: space-between;
+ gap: 0.75rem;
+ font-size: 0.8125rem;
+ font-weight: 600;
+ }
+ .cash-foot input { width: 9rem; }
  @media (prefers-reduced-motion: reduce) {
  html { scroll-behavior: auto; }
  }
@@ -572,6 +726,7 @@
 
  <!-- 상단 고정 일자별 탭 바 -->
  <div id="tabBarWrapper">
+ <div class="tabbar-inner">
  <nav id="tabNav" class="no-scrollbar" aria-label="일자별 일정 탭">
  <button type="button" data-tab="day1" data-place="bkk" onclick="switchTab('day1')" class="tab-btn" aria-label="1월 12일 방콕 도착">
  <span class="tab-date">12<small>화</small></span>
@@ -608,6 +763,11 @@
  <span class="tab-label">예상 경비</span>
  </button>
  </nav>
+ <button type="button" id="cashChip" class="cash-chip" onclick="openCashTracker()" title="지출 기록하러 가기">
+ <span>남은 현금</span>
+ <span><strong id="cashChipAmount">60,000</strong> THB</span>
+ </button>
+ </div>
  </div>
 
  <!-- 메인 일정 콘텐츠 영역 -->
@@ -1572,6 +1732,56 @@
 
  <!-- ==================== 예상 경비표 ==================== -->
  <section id="budget" data-place="info" class="tab-panel">
+ <!-- 남은 현금: 지출 기록 (이 기기 브라우저에만 저장) -->
+ <div id="cashTracker" class="cash">
+ <h2>남은 현금</h2>
+ <p id="cashRemainingLine" class="cash-remaining"><span id="cashRemaining">60,000</span><small>THB</small></p>
+ <p id="cashSummary" class="cash-summary"></p>
+
+ <h3>정해진 지출</h3>
+ <p class="cash-hint">금액이 정해진 항목입니다. 내거나 돌려받았을 때 체크하면 남은 현금에 바로 반영됩니다.</p>
+ <ul id="cashFixedList" class="cash-fixed"></ul>
+
+ <h3>그 밖의 지출</h3>
+ <form id="cashForm" class="cash-form" onsubmit="addCashEntry(event)" novalidate>
+ <label>날짜
+ <select id="cashDay"></select>
+ </label>
+ <label>구분
+ <select id="cashType">
+ <option value="out">쓴 돈</option>
+ <option value="in">돌려받은 돈</option>
+ </select>
+ </label>
+ <label>금액 (THB)
+ <input id="cashAmount" type="number" inputmode="numeric" min="1" step="1" autocomplete="off">
+ </label>
+ <label class="cash-wide">메모
+ <input id="cashMemo" type="text" maxlength="40" autocomplete="off" placeholder="예: 점심 족발덮밥, 디파짓 환급">
+ </label>
+ <p id="cashError" class="cash-error hidden" role="alert"></p>
+ <button type="submit" class="cash-add">기록 추가</button>
+ </form>
+
+ <h3>날짜별 계획과 실제</h3>
+ <table class="cash-table">
+ <thead><tr><th>날짜</th><th>계획</th><th>쓴 돈</th><th>남은 계획</th></tr></thead>
+ <tbody id="cashPlanBody"></tbody>
+ <tfoot id="cashPlanFoot"></tfoot>
+ </table>
+
+ <h3>기록</h3>
+ <p id="cashEmpty" class="cash-empty">아직 기록이 없어요. 현금을 쓰거나 디파짓을 돌려받으면 위에서 추가하세요.</p>
+ <ul id="cashList" class="cash-list"></ul>
+
+ <div class="cash-foot">
+ <label>들고 온 현금 (THB)
+ <input id="cashStart" type="number" inputmode="numeric" min="0" step="100" onchange="setCashStart(this.value)">
+ </label>
+ <button type="button" class="cash-del" onclick="clearCashEntries()">기록 모두 지우기</button>
+ </div>
+ </div>
+
  <div class="panel">
  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 mb-4 border-b-2 border-blue-50 gap-1">
  <h2 class="text-lg font-bold text-accent" data-editable="true">3인 가족 현지 경비 및 환전 6만 바트 운용 계획</h2>
@@ -1835,6 +2045,10 @@
  if (cloneSecretBtnIcon) cloneSecretBtnIcon.textContent = '🔓';
  const cloneBanner = cloneDoc.querySelector('#editBanner');
  if (cloneBanner) cloneBanner.classList.add('hidden');
+ ['#cashList', '#cashFixedList', '#cashPlanBody', '#cashPlanFoot', '#cashDay'].forEach(sel => {
+ const el = cloneDoc.querySelector(sel);
+ if (el) el.textContent = '';
+ });
  const cloneToast = cloneDoc.querySelector('#toast');
  if (cloneToast) cloneToast.classList.add('hidden');
  const cloneEditText = cloneDoc.querySelector('#editBtnText');
@@ -2020,6 +2234,284 @@
  showToast('개인정보가 다시 마스킹되었습니다.');
  }
 
+ // ==================== 남은 현금 (지출 기록) ====================
+ // 일정 저장 키와 따로 둔다: 일정을 고쳐 저장 키가 바뀌어도 지출 기록은 남는다.
+ const CASH_KEY = 'bangkok_kohtao_cash_2027_v1';
+ const CASH_DEFAULT_START = 60000;
+ const CASH_PLAN = [
+ { id: 'day1', label: '1/12 방콕 도착', plan: 500 },
+ { id: 'day2', label: '1/13 코타오 이동', plan: 1860 },
+ { id: 'day3-6', label: '1/14~17 다이빙', plan: 4400 },
+ { id: 'day7', label: '1/18 사톤 복귀', plan: 43700 },
+ { id: 'day8', label: '1/19 적십자 축제', plan: 2000 },
+ { id: 'day9', label: '1/20 왕궁·아이콘', plan: 3100 },
+ { id: 'day10', label: '1/21 쿠킹·출국', plan: 600 }
+ ];
+ // 금액이 정해진 지출·환급: 체크하면 기록에 추가, 해제하면 그 기록을 뺀다
+ const CASH_FIXED = [
+ { id: 'dep-rambuttri', day: 'day1', type: 'out', amount: 500, label: '1/12 람부뜨리 하우스 디파짓' },
+ { id: 'dep-rambuttri-back', day: 'day2', type: 'in', amount: 500, label: '1/13 람부뜨리 디파짓 환급' },
+ { id: 'dep-kohtao', day: 'day2', type: 'out', amount: 1000, label: '1/13 코타오 숙소·장비 디파짓' },
+ { id: 'pier-fee', day: 'day2', type: 'out', amount: 60, label: '1/13 매핫 입도세 (3인)' },
+ { id: 'dep-kohtao-back', day: 'day7', type: 'in', amount: 1000, label: '1/18 코타오 디파짓 환급' },
+ { id: 'dive-balance', day: 'day7', type: 'out', amount: 30700, label: '1/18 다이브원 다이빙 잔금' },
+ { id: 'lotus-stay', day: 'day7', type: 'out', amount: 10500, label: '1/18 로터스 리조트 5박 숙박비' },
+ { id: 'dep-eastin', day: 'day7', type: 'out', amount: 1000, label: '1/18 이스틴 그랜드 사톤 디파짓' },
+ { id: 'wat-arun', day: 'day9', type: 'out', amount: 600, label: '1/20 왓 아룬 입장료 (3인)' },
+ { id: 'wat-pho', day: 'day9', type: 'out', amount: 900, label: '1/20 왓 포 입장료 (3인)' },
+ { id: 'dep-eastin-back', day: 'day10', type: 'in', amount: 1000, label: '1/21 이스틴 디파짓 환급' }
+ ];
+ let cashState = { start: CASH_DEFAULT_START, entries: [] };
+
+ function fmtThb(n) {
+ return Math.round(n).toLocaleString('en-US');
+ }
+
+ function loadCash() {
+ try {
+ const raw = localStorage.getItem(CASH_KEY);
+ if (!raw) return;
+ const data = JSON.parse(raw);
+ const start = Number(data.start);
+ cashState.start = Number.isFinite(start) && start >= 0 ? start : CASH_DEFAULT_START;
+ cashState.entries = Array.isArray(data.entries)
+ ? data.entries.filter(e => e && Number.isFinite(Number(e.amount)) && Number(e.amount) > 0 && CASH_PLAN.some(d => d.id === e.day))
+ .map(e => {
+ const entry = { id: String(e.id), day: e.day, type: e.type === 'in' ? 'in' : 'out', amount: Math.round(Number(e.amount)), memo: String(e.memo || '').slice(0, 40), ts: Number(e.ts) || 0 };
+ if (CASH_FIXED.some(f => f.id === e.fixed)) entry.fixed = e.fixed;
+ return entry;
+ })
+ : [];
+ } catch (e) {
+ console.error('현금 기록 로드 오류:', e);
+ }
+ }
+
+ function saveCash() {
+ try {
+ localStorage.setItem(CASH_KEY, JSON.stringify(cashState));
+ return true;
+ } catch (e) {
+ console.error('현금 기록 저장 오류:', e);
+ showToast('이 브라우저에 저장하지 못했습니다. 새로고침하면 기록이 사라집니다.');
+ return false;
+ }
+ }
+
+ function cashTotals() {
+ let out = 0;
+ let back = 0;
+ const byDay = {};
+ cashState.entries.forEach(e => {
+ if (e.type === 'in') {
+ back += e.amount;
+ } else {
+ out += e.amount;
+ byDay[e.day] = (byDay[e.day] || 0) + e.amount;
+ }
+ });
+ return { out, back, byDay, remaining: cashState.start - out + back };
+ }
+
+ function renderCash() {
+ const remainingEl = document.getElementById('cashRemaining');
+ if (!remainingEl) return;
+ const t = cashTotals();
+ const short = t.remaining < 0;
+
+ remainingEl.textContent = fmtThb(t.remaining);
+ document.getElementById('cashRemainingLine').classList.toggle('is-short', short);
+ document.getElementById('cashChipAmount').textContent = fmtThb(t.remaining);
+ document.getElementById('cashChip').classList.toggle('is-short', short);
+ document.getElementById('cashSummary').textContent =
+ '들고 온 현금 ' + fmtThb(cashState.start) + ' − 쓴 돈 ' + fmtThb(t.out) + ' + 돌려받은 돈 ' + fmtThb(t.back)
+ + (short ? ' (기록상 ' + fmtThb(-t.remaining) + ' THB 부족: 금액을 다시 확인하세요)' : '');
+
+ const startInput = document.getElementById('cashStart');
+ if (document.activeElement !== startInput) startInput.value = cashState.start;
+
+ // 날짜 선택지 (처음 한 번만 채우고, 기본값은 오늘 날짜)
+ const daySelect = document.getElementById('cashDay');
+ if (!daySelect.options.length) {
+ CASH_PLAN.forEach(d => {
+ const opt = document.createElement('option');
+ opt.value = d.id;
+ opt.textContent = d.label;
+ daySelect.appendChild(opt);
+ });
+ daySelect.value = tabForToday();
+ }
+
+ // 정해진 지출 체크리스트 (체크 상태는 기록에서 읽는다: 기록을 삭제하면 체크도 풀린다)
+ const fixedList = document.getElementById('cashFixedList');
+ fixedList.textContent = '';
+ CASH_FIXED.forEach(f => {
+ const done = cashState.entries.some(e => e.fixed === f.id);
+ const li = document.createElement('li');
+ const label = document.createElement('label');
+ if (done) label.className = 'is-done';
+ const box = document.createElement('input');
+ box.type = 'checkbox';
+ box.checked = done;
+ box.addEventListener('change', () => toggleFixedCash(f.id, box.checked));
+ const what = document.createElement('span');
+ what.className = 'cash-what';
+ what.textContent = f.label;
+ const amt = document.createElement('span');
+ amt.className = 'cash-amt' + (f.type === 'in' ? ' is-in' : '');
+ amt.textContent = (f.type === 'in' ? '+' : '−') + fmtThb(f.amount);
+ label.appendChild(box);
+ label.appendChild(what);
+ label.appendChild(amt);
+ li.appendChild(label);
+ fixedList.appendChild(li);
+ });
+
+ // 날짜별 계획 대비 실제
+ const body = document.getElementById('cashPlanBody');
+ body.textContent = '';
+ let planSum = 0;
+ CASH_PLAN.forEach(d => {
+ const spent = t.byDay[d.id] || 0;
+ const left = d.plan - spent;
+ planSum += d.plan;
+ const tr = document.createElement('tr');
+ [d.label, fmtThb(d.plan), spent ? fmtThb(spent) : '–', fmtThb(left)].forEach((text, i) => {
+ const td = document.createElement('td');
+ td.textContent = text;
+ if (i === 3 && left < 0) td.className = 'is-over';
+ tr.appendChild(td);
+ });
+ body.appendChild(tr);
+ });
+ const foot = document.getElementById('cashPlanFoot');
+ foot.textContent = '';
+ const ftr = document.createElement('tr');
+ [ '합계', fmtThb(planSum), fmtThb(t.out), fmtThb(planSum - t.out) ].forEach((text, i) => {
+ const td = document.createElement('td');
+ td.textContent = text;
+ if (i === 3 && planSum - t.out < 0) td.className = 'is-over';
+ ftr.appendChild(td);
+ });
+ foot.appendChild(ftr);
+
+ // 기록 목록 (최근 것이 위)
+ const list = document.getElementById('cashList');
+ list.textContent = '';
+ const sorted = cashState.entries.slice().sort((a, b) => b.ts - a.ts);
+ document.getElementById('cashEmpty').classList.toggle('hidden', sorted.length > 0);
+ sorted.forEach(e => {
+ const day = CASH_PLAN.find(d => d.id === e.day);
+ const li = document.createElement('li');
+ const text = document.createElement('span');
+ text.textContent = e.memo || (e.type === 'in' ? '돌려받은 돈' : '쓴 돈');
+ const when = document.createElement('span');
+ when.className = 'cash-when';
+ when.textContent = day ? day.label : '';
+ text.appendChild(when);
+ const amt = document.createElement('span');
+ amt.className = 'cash-amt' + (e.type === 'in' ? ' is-in' : '');
+ amt.textContent = (e.type === 'in' ? '+' : '−') + fmtThb(e.amount);
+ const del = document.createElement('button');
+ del.type = 'button';
+ del.className = 'cash-del';
+ del.textContent = '삭제';
+ del.setAttribute('aria-label', (e.memo || '기록') + ' ' + fmtThb(e.amount) + ' THB 삭제');
+ del.addEventListener('click', () => deleteCashEntry(e.id));
+ li.appendChild(text);
+ li.appendChild(amt);
+ li.appendChild(del);
+ list.appendChild(li);
+ });
+ }
+
+ function addCashEntry(event) {
+ event.preventDefault();
+ const amountInput = document.getElementById('cashAmount');
+ const memoInput = document.getElementById('cashMemo');
+ const err = document.getElementById('cashError');
+ const amount = Math.round(Number(amountInput.value));
+ if (!amountInput.value.trim() || !Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
+ err.textContent = '금액을 1 이상의 숫자로 입력하세요.';
+ err.classList.remove('hidden');
+ amountInput.focus();
+ return;
+ }
+ err.classList.add('hidden');
+ const type = document.getElementById('cashType').value === 'in' ? 'in' : 'out';
+ cashState.entries.push({
+ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+ day: document.getElementById('cashDay').value,
+ type,
+ amount,
+ memo: memoInput.value.trim().slice(0, 40),
+ ts: Date.now()
+ });
+ const saved = saveCash();
+ renderCash();
+ amountInput.value = '';
+ memoInput.value = '';
+ if (saved) showToast('기록을 추가했습니다. 남은 현금 ' + fmtThb(cashTotals().remaining) + ' THB');
+ }
+
+ function toggleFixedCash(fixedId, checked) {
+ const item = CASH_FIXED.find(f => f.id === fixedId);
+ if (!item) return;
+ cashState.entries = cashState.entries.filter(e => e.fixed !== fixedId);
+ if (checked) {
+ cashState.entries.push({
+ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+ day: item.day,
+ type: item.type,
+ amount: item.amount,
+ memo: item.label.replace(/^\d+\/\d+ /, ''),
+ ts: Date.now(),
+ fixed: fixedId
+ });
+ }
+ const saved = saveCash();
+ renderCash();
+ // 다시 그리면 체크박스가 새로 만들어지므로 키보드 사용자를 위해 초점을 돌려준다
+ const boxes = document.querySelectorAll('#cashFixedList input');
+ const index = CASH_FIXED.findIndex(f => f.id === fixedId);
+ if (boxes[index]) boxes[index].focus({ preventScroll: true });
+ if (saved) showToast((checked ? '반영했습니다. ' : '되돌렸습니다. ') + '남은 현금 ' + fmtThb(cashTotals().remaining) + ' THB');
+ }
+
+ function deleteCashEntry(id) {
+ cashState.entries = cashState.entries.filter(e => e.id !== id);
+ const saved = saveCash();
+ renderCash();
+ if (saved) showToast('기록을 삭제했습니다.');
+ }
+
+ function clearCashEntries() {
+ if (!cashState.entries.length) return;
+ if (!confirm('지출 기록 ' + cashState.entries.length + '건을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+ cashState.entries = [];
+ const saved = saveCash();
+ renderCash();
+ if (saved) showToast('기록을 모두 지웠습니다.');
+ }
+
+ function setCashStart(value) {
+ const start = Math.round(Number(value));
+ if (!String(value).trim() || !Number.isFinite(start) || start < 0 || start > 10000000) {
+ document.getElementById('cashStart').value = cashState.start;
+ return;
+ }
+ cashState.start = start;
+ saveCash();
+ renderCash();
+ }
+
+ function openCashTracker() {
+ switchTab('budget');
+ const amountInput = document.getElementById('cashAmount');
+ if (amountInput) amountInput.focus({ preventScroll: true });
+ }
+
+
  document.addEventListener('keydown', (e) => {
  if (e.key === 'Escape') {
  const modal = document.getElementById('unlockModal');
@@ -2031,6 +2523,8 @@
 
  document.addEventListener('DOMContentLoaded', () => {
  loadSavedContent();
+ loadCash();
+ renderCash();
  switchTab(tabForToday());
  });
  </script>
