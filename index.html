@@ -615,6 +615,15 @@
  font-size: 0.875rem;
  cursor: pointer;
  }
+ /* 보는 쪽(공유를 켜지 않은 휴대폰): 입력은 숨기고 기록만 보여준다 */
+ .cash-readonly .cash-form,
+ .cash-readonly .day-cash-form,
+ .cash-readonly .cash-del,
+ .cash-readonly .cash-foot,
+ .cash-readonly .cash-hint,
+ .cash-readonly #cashOtherTitle { display: none; }
+ .cash-readonly .cash-fixed label,
+ .cash-readonly .cash-fixed input { cursor: default; }
  .cash-fixed input { width: 1.375rem; height: 1.375rem; accent-color: var(--gulf); cursor: pointer; }
  .cash-fixed .cash-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
  .cash-fixed .cash-amt.is-in { color: #0b6b3a; }
@@ -1833,7 +1842,7 @@
  <p class="cash-hint">금액이 정해진 항목입니다. 내거나 돌려받았을 때 체크하면 남은 현금에 바로 반영됩니다.</p>
  <ul id="cashFixedList" class="cash-fixed"></ul>
 
- <h3>그 밖의 지출</h3>
+ <h3 id="cashOtherTitle">그 밖의 지출</h3>
  <form id="cashForm" class="cash-form" onsubmit="addCashEntry(event)" novalidate>
  <label>날짜
  <select id="cashDay"></select>
@@ -1866,10 +1875,10 @@
  <ul id="cashList" class="cash-list"></ul>
 
  <div id="shareBox" class="share-box">
- <h3>가족과 잔액 공유</h3>
+ <h3>가족과 기록 공유</h3>
  <p id="shareStatus"></p>
- <p id="shareHelp">돈을 관리하는 사람의 휴대폰 한 대에서만 켜세요. 켜 두면 기록이 바뀔 때마다 남은 현금 숫자만 올라가고, 다른 가족은 이 페이지를 열면 그 숫자를 봅니다. 지출 내역과 메모는 올라가지 않습니다.</p>
- <button type="button" id="shareOnBtn" class="share-btn" onclick="showShareForm()">이 휴대폰에서 잔액 공유 켜기</button>
+ <p id="shareHelp">지출 입력은 공유를 켠 휴대폰에서만 할 수 있습니다. 돈을 관리하는 사람의 휴대폰 한 대에서만 켜세요. 켜 두면 기록이 바뀔 때마다 남은 현금과 지출 기록(날짜, 금액, 메모)이 올라가고, 다른 가족은 이 페이지에서 보기만 합니다. 올라간 기록은 누구나 볼 수 있으니 메모에 개인정보는 적지 마세요.</p>
+ <button type="button" id="shareOnBtn" class="share-btn" onclick="showShareForm()">이 휴대폰에서 입력·공유 켜기</button>
  <form id="shareForm" class="share-form hidden" onsubmit="saveShareToken(event)" novalidate>
  <label>GitHub 토큰
  <input id="shareTokenInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -2377,6 +2386,34 @@
  return Math.round(n).toLocaleString('en-US');
  }
 
+ function cleanCashEntries(list) {
+ if (!Array.isArray(list)) return [];
+ return list.slice(0, 1000)
+ .filter(e => e && Number.isFinite(Number(e.amount)) && Number(e.amount) > 0 && CASH_PLAN.some(d => d.id === e.day))
+ .map(e => {
+ const entry = { id: String(e.id).slice(0, 40), day: e.day, type: e.type === 'in' ? 'in' : 'out', amount: Math.round(Number(e.amount)), memo: String(e.memo || '').slice(0, 40), ts: Number(e.ts) || 0 };
+ if (CASH_FIXED.some(f => f.id === e.fixed)) entry.fixed = e.fixed;
+ return entry;
+ });
+ }
+
+ // 화면에 보여줄 기록: 공유를 켠 휴대폰은 자기 기록, 그 밖의 휴대폰은 공유된 기록 (읽기 전용)
+ function canEditCash() {
+ return Boolean(shareToken());
+ }
+
+ function shownCash() {
+ if (canEditCash()) return cashState;
+ if (!sharedBalance) return { start: CASH_DEFAULT_START, entries: [] };
+ // 예전 형식(잔액만 있는 파일)은 잔액을 그대로 보여준다
+ if (!sharedBalance.entries) return { start: sharedBalance.remaining, entries: [] };
+ return { start: sharedBalance.start, entries: sharedBalance.entries };
+ }
+
+ function cashSignature(state) {
+ return JSON.stringify([state.start, (state.entries || []).map(e => [e.id, e.day, e.type, e.amount, e.memo, e.ts, e.fixed || '']).sort()]);
+ }
+
  function loadCash() {
  try {
  const raw = localStorage.getItem(CASH_KEY);
@@ -2384,14 +2421,7 @@
  const data = JSON.parse(raw);
  const start = Number(data.start);
  cashState.start = Number.isFinite(start) && start >= 0 ? start : CASH_DEFAULT_START;
- cashState.entries = Array.isArray(data.entries)
- ? data.entries.filter(e => e && Number.isFinite(Number(e.amount)) && Number(e.amount) > 0 && CASH_PLAN.some(d => d.id === e.day))
- .map(e => {
- const entry = { id: String(e.id), day: e.day, type: e.type === 'in' ? 'in' : 'out', amount: Math.round(Number(e.amount)), memo: String(e.memo || '').slice(0, 40), ts: Number(e.ts) || 0 };
- if (CASH_FIXED.some(f => f.id === e.fixed)) entry.fixed = e.fixed;
- return entry;
- })
- : [];
+ cashState.entries = cleanCashEntries(data.entries);
  } catch (e) {
  console.error('현금 기록 로드 오류:', e);
  }
@@ -2413,7 +2443,8 @@
  let out = 0;
  let back = 0;
  const byDay = {};
- cashState.entries.forEach(e => {
+ const shown = shownCash();
+ shown.entries.forEach(e => {
  if (e.type === 'in') {
  back += e.amount;
  } else {
@@ -2421,7 +2452,7 @@
  byDay[e.day] = (byDay[e.day] || 0) + e.amount;
  }
  });
- return { out, back, byDay, remaining: cashState.start - out + back };
+ return { out, back, byDay, remaining: shown.start - out + back };
  }
 
  function renderCash() {
@@ -2429,13 +2460,16 @@
  if (!remainingEl) return;
  const t = cashTotals();
  const short = t.remaining < 0;
+ const shown = shownCash();
+ const editable = canEditCash();
+ document.body.classList.toggle('cash-readonly', !editable);
 
  remainingEl.textContent = fmtThb(t.remaining);
  document.getElementById('cashRemainingLine').classList.toggle('is-short', short);
  document.getElementById('cashChipAmount').textContent = fmtThb(t.remaining);
  document.getElementById('cashChip').classList.toggle('is-short', short);
  document.getElementById('cashSummary').textContent =
- '들고 온 현금 ' + fmtThb(cashState.start) + ' − 쓴 돈 ' + fmtThb(t.out) + ' + 돌려받은 돈 ' + fmtThb(t.back)
+ '들고 온 현금 ' + fmtThb(shown.start) + ' − 쓴 돈 ' + fmtThb(t.out) + ' + 돌려받은 돈 ' + fmtThb(t.back)
  + (short ? ' (기록상 ' + fmtThb(-t.remaining) + ' THB 부족: 금액을 다시 확인하세요)' : '');
 
  const startInput = document.getElementById('cashStart');
@@ -2489,8 +2523,10 @@
  // 기록 목록 (최근 것이 위)
  const list = document.getElementById('cashList');
  list.textContent = '';
- const sorted = cashState.entries.slice().sort((a, b) => b.ts - a.ts);
- document.getElementById('cashEmpty').classList.toggle('hidden', sorted.length > 0);
+ const sorted = shown.entries.slice().sort((a, b) => b.ts - a.ts);
+ const emptyEl = document.getElementById('cashEmpty');
+ emptyEl.textContent = editable ? '아직 기록이 없어요. 현금을 쓰거나 디파짓을 돌려받으면 위에서 추가하세요.' : '아직 기록이 없어요.';
+ emptyEl.classList.toggle('hidden', sorted.length > 0);
  sorted.forEach(e => list.appendChild(cashEntryRow(e, true)));
 
  renderDayCash(t);
@@ -2532,13 +2568,14 @@
  }
 
  function fixedCashItem(f, scope) {
- const done = cashState.entries.some(e => e.fixed === f.id);
+ const done = shownCash().entries.some(e => e.fixed === f.id);
  const li = document.createElement('li');
  const label = document.createElement('label');
  if (done) label.className = 'is-done';
  const box = document.createElement('input');
  box.type = 'checkbox';
  box.checked = done;
+ box.disabled = !canEditCash();
  box.setAttribute('data-fixed', f.id);
  box.addEventListener('change', () => toggleFixedCash(f.id, box.checked, scope));
  const what = document.createElement('span');
@@ -2616,13 +2653,13 @@
  box.querySelector('.cash-summary').textContent =
  '계획 ' + fmtThb(day.plan) + ' THB 중 ' + fmtThb(spent) + ' 사용, '
  + (left < 0 ? '계획보다 ' + fmtThb(-left) + ' 더 씀' : '남은 계획 ' + fmtThb(left))
- + ' (전체 남은 현금 ' + fmtThb(!shareToken() && sharedBalance ? sharedBalance.remaining : t.remaining) + ')';
+ + ' (전체 남은 현금 ' + fmtThb(t.remaining) + ')';
 
  const fixed = box.querySelector('.cash-fixed');
  fixed.textContent = '';
  CASH_FIXED.filter(f => f.day === dayId).forEach(f => fixed.appendChild(fixedCashItem(f, '.day-cash[data-cash-day="' + dayId + '"]')));
 
- const entries = cashState.entries.filter(e => e.day === dayId).sort((a, b) => b.ts - a.ts);
+ const entries = shownCash().entries.filter(e => e.day === dayId).sort((a, b) => b.ts - a.ts);
  box.querySelector('.cash-empty').classList.toggle('hidden', entries.length > 0);
  const list = box.querySelector('.cash-list');
  list.textContent = '';
@@ -2632,6 +2669,7 @@
 
  function addDayCashEntry(event, dayId, form) {
  event.preventDefault();
+ if (!canEditCash()) return;
  const amountInput = form.querySelector('.day-cash-amount');
  const memoInput = form.querySelector('.day-cash-memo');
  const err = form.querySelector('.cash-error');
@@ -2660,6 +2698,7 @@
 
  function addCashEntry(event) {
  event.preventDefault();
+ if (!canEditCash()) return;
  const amountInput = document.getElementById('cashAmount');
  const memoInput = document.getElementById('cashMemo');
  const err = document.getElementById('cashError');
@@ -2689,7 +2728,7 @@
 
  function toggleFixedCash(fixedId, checked, scope) {
  const item = CASH_FIXED.find(f => f.id === fixedId);
- if (!item) return;
+ if (!item || !canEditCash()) return;
  cashState.entries = cashState.entries.filter(e => e.fixed !== fixedId);
  if (checked) {
  cashState.entries.push({
@@ -2711,6 +2750,7 @@
  }
 
  function deleteCashEntry(id) {
+ if (!canEditCash()) return;
  cashState.entries = cashState.entries.filter(e => e.id !== id);
  const saved = saveCash();
  renderCash();
@@ -2718,7 +2758,7 @@
  }
 
  function clearCashEntries() {
- if (!cashState.entries.length) return;
+ if (!canEditCash() || !cashState.entries.length) return;
  if (!confirm('지출 기록 ' + cashState.entries.length + '건을 모두 지울까요? 되돌릴 수 없습니다.')) return;
  cashState.entries = [];
  const saved = saveCash();
@@ -2727,6 +2767,7 @@
  }
 
  function setCashStart(value) {
+ if (!canEditCash()) return;
  const start = Math.round(Number(value));
  if (!String(value).trim() || !Number.isFinite(start) || start < 0 || start > 10000000) {
  document.getElementById('cashStart').value = cashState.start;
@@ -2771,7 +2812,13 @@
  const remaining = Number(data.remaining);
  const updatedAt = Date.parse(data.updatedAt);
  if (!Number.isFinite(remaining) || !Number.isFinite(updatedAt)) return null;
- return { remaining: Math.round(remaining), updatedAt };
+ const shared = { remaining: Math.round(remaining), updatedAt };
+ const start = Number(data.start);
+ if (Array.isArray(data.entries) && Number.isFinite(start) && start >= 0) {
+ shared.start = Math.round(start);
+ shared.entries = cleanCashEntries(data.entries);
+ }
+ return shared;
  }
 
  async function fetchSharedBalance() {
@@ -2794,7 +2841,7 @@
  if (found && (!sharedBalance || found.updatedAt >= sharedBalance.updatedAt)) sharedBalance = found;
  renderCash();
  // 올리는 휴대폰: 올리지 못한 변경이 있거나 서버 숫자가 다르면 다시 올린다
- if (shareToken() && (isSharePending() || !found || found.remaining !== Math.round(cashTotals().remaining))) {
+ if (shareToken() && (isSharePending() || !found || !found.entries || cashSignature(found) !== cashSignature(cashState))) {
  uploadSharedBalance(0);
  }
  }
@@ -2810,7 +2857,11 @@
  const token = shareToken();
  if (!token) return;
  const t = cashTotals();
- const payload = { remaining: Math.round(t.remaining), updatedAt: new Date().toISOString() };
+ const payload = { remaining: Math.round(t.remaining), updatedAt: new Date().toISOString(), start: cashState.start, entries: cashState.entries.map(e => Object.assign({}, e)) };
+ const sentSignature = cashSignature(payload);
+ // 메모에 한글이 있으므로 UTF-8 바이트로 바꾼 뒤 base64 로 만든다
+ let binary = '';
+ new TextEncoder().encode(JSON.stringify(payload) + '\n').forEach(b => { binary += String.fromCharCode(b); });
  const url = 'https://api.github.com/repos/' + SHARE_REPO + '/contents/' + SHARE_PATH;
  const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
  try {
@@ -2823,7 +2874,7 @@
  }
  if (cur.ok) sha = (await cur.json()).sha;
  else if (cur.status !== 404) throw new Error('HTTP ' + cur.status);
- const body = { message: 'Update shared balance', branch: SHARE_BRANCH, content: btoa(JSON.stringify(payload) + '\n') };
+ const body = { message: 'Update shared balance', branch: SHARE_BRANCH, content: btoa(binary) };
  if (sha) body.sha = sha;
  const put = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
  if ((put.status === 409 || put.status === 422) && attempt < 2) {
@@ -2836,8 +2887,8 @@
  }
  if (!put.ok) throw new Error('HTTP ' + put.status);
  // 올리는 사이에 기록이 또 바뀌었으면 대기 상태를 유지한다 (예약된 다음 업로드가 처리)
- if (Math.round(cashTotals().remaining) === payload.remaining) setSharePending(false);
- sharedBalance = { remaining: payload.remaining, updatedAt: Date.parse(payload.updatedAt) };
+ if (cashSignature(cashState) === sentSignature) setSharePending(false);
+ sharedBalance = { remaining: payload.remaining, updatedAt: Date.parse(payload.updatedAt), start: payload.start, entries: payload.entries };
  shareMessage = '';
  renderShare();
  } catch (e) {
@@ -2862,22 +2913,18 @@
  if (sharing) {
  status.textContent = shareMessage
  || (sharedBalance && sharedBalance.remaining === local && !isSharePending()
- ? '이 휴대폰이 잔액을 공유하고 있습니다. 마지막으로 올린 값: ' + fmtThb(sharedBalance.remaining) + ' THB (' + stamp + ')'
- : '이 휴대폰이 잔액을 공유하고 있습니다. 변경된 값을 올리는 중입니다.');
+ ? '이 휴대폰이 기록을 공유하고 있습니다. 마지막으로 올린 잔액: ' + fmtThb(sharedBalance.remaining) + ' THB (' + stamp + ')'
+ : '이 휴대폰이 기록을 공유하고 있습니다. 변경된 내용을 올리는 중입니다.');
  line.classList.add('hidden');
  chipLabel.textContent = '남은 현금';
  } else if (sharedBalance) {
  // 보는 쪽: 맨 위 숫자는 공유된 잔액으로 보여준다
- status.textContent = shareMessage || '가족이 공유한 잔액을 보고 있습니다.';
- line.textContent = '가족이 공유한 잔액: ' + fmtThb(sharedBalance.remaining) + ' THB (' + stamp + ' 기준). 아래 계산과 기록은 이 휴대폰에서 직접 입력한 것만 보여줍니다.';
+ status.textContent = shareMessage || '가족이 공유한 기록을 보고 있습니다.';
+ line.textContent = '가족이 공유한 기록입니다 (' + stamp + ' 기준).';
  line.classList.remove('hidden');
  chipLabel.textContent = '남은 현금';
- document.getElementById('cashRemaining').textContent = fmtThb(sharedBalance.remaining);
- document.getElementById('cashRemainingLine').classList.toggle('is-short', sharedBalance.remaining < 0);
- document.getElementById('cashChipAmount').textContent = fmtThb(sharedBalance.remaining);
- document.getElementById('cashChip').classList.toggle('is-short', sharedBalance.remaining < 0);
  } else {
- status.textContent = shareMessage || '아직 공유된 잔액이 없습니다.';
+ status.textContent = shareMessage || '아직 공유된 기록이 없습니다.';
  line.classList.add('hidden');
  chipLabel.textContent = '남은 현금';
  }
@@ -2909,7 +2956,7 @@
  input.value = '';
  shareMessage = '';
  setSharePending(true);
- renderShare();
+ renderCash();
  uploadSharedBalance(0);
  }
 
@@ -2921,7 +2968,7 @@
  clearTimeout(shareTimer);
  shareMessage = '';
  renderCash();
- showToast('이 휴대폰의 잔액 공유를 껐습니다. 토큰도 지웠습니다.');
+ showToast('이 휴대폰의 공유를 껐습니다. 토큰도 지웠습니다.');
  }
 
  window.addEventListener('online', () => {
