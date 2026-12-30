@@ -630,6 +630,7 @@
  .cash-fixed .cash-amt.is-in { color: #0b6b3a; }
  .cash-fixed .is-done .cash-what { color: var(--muted); text-decoration: line-through; }
  .cash-hint { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+ .day-cash + .day-cash { margin-top: 1rem; }
  .day-cash {
  margin-top: 2.5rem;
  padding: 1.25rem;
@@ -1197,7 +1198,10 @@
  </div>
  
  <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
- <div class="day-cash" data-cash-day="day3-6"></div>
+ <div class="day-cash" data-cash-day="day3"></div>
+ <div class="day-cash" data-cash-day="day4"></div>
+ <div class="day-cash" data-cash-day="day5"></div>
+ <div class="day-cash" data-cash-day="day6"></div>
  </section>
 
  <!-- ==================== DAY 7 ==================== -->
@@ -2001,6 +2005,13 @@
  return byDate[today] || 'day1';
  }
 
+ // 지출 기록용 날짜: 다이빙 4일은 한 탭이지만 기록은 날짜별로 나눈다
+ function cashDayForToday() {
+ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+ const diveDays = { '2027-01-14': 'day3', '2027-01-15': 'day4', '2027-01-16': 'day5', '2027-01-17': 'day6' };
+ return diveDays[today] || tabForToday();
+ }
+
  function switchTab(targetId) {
  if (isViewAllMode) {
  toggleViewAllMode();
@@ -2361,7 +2372,10 @@
  const CASH_PLAN = [
  { id: 'day1', label: '1/12 방콕 도착', plan: 500 },
  { id: 'day2', label: '1/13 코타오 이동', plan: 1860 },
- { id: 'day3-6', label: '1/14~17 다이빙', plan: 4400 },
+ { id: 'day3', label: '1/14 다이빙', title: '1/14 (목) 지출', plan: 1100 },
+ { id: 'day4', label: '1/15 다이빙', title: '1/15 (금) 지출', plan: 1100 },
+ { id: 'day5', label: '1/16 다이빙', title: '1/16 (토) 지출', plan: 1100 },
+ { id: 'day6', label: '1/17 다이빙', title: '1/17 (일) 지출', plan: 1100 },
  { id: 'day7', label: '1/18 사톤 복귀', plan: 43700 },
  { id: 'day8', label: '1/19 적십자 축제', plan: 2000 },
  { id: 'day9', label: '1/20 왕궁·아이콘', plan: 3100 },
@@ -2390,6 +2404,7 @@
  function cleanCashEntries(list) {
  if (!Array.isArray(list)) return [];
  return list.slice(0, 1000)
+ .map(e => (e && e.day === 'day3-6' ? Object.assign({}, e, { day: 'day3' }) : e))
  .filter(e => e && Number.isFinite(Number(e.amount)) && Number(e.amount) > 0 && CASH_PLAN.some(d => d.id === e.day))
  .map(e => {
  const entry = { id: String(e.id).slice(0, 40), day: e.day, type: e.type === 'in' ? 'in' : 'out', amount: Math.round(Number(e.amount)), memo: String(e.memo || '').slice(0, 40), ts: Number(e.ts) || 0 };
@@ -2485,7 +2500,7 @@
  opt.textContent = d.label;
  daySelect.appendChild(opt);
  });
- daySelect.value = tabForToday();
+ daySelect.value = cashDayForToday();
  }
 
  // 정해진 지출 체크리스트 (체크 상태는 기록에서 읽는다: 기록을 삭제하면 체크도 풀린다)
@@ -2603,9 +2618,7 @@
  if (!box.querySelector('form')) {
  box.textContent = '';
  const h = document.createElement('h3');
- h.textContent = '오늘 지출';
- const summary = document.createElement('p');
- summary.className = 'cash-summary';
+ h.textContent = day.title || '오늘 지출';
  const fixed = document.createElement('ul');
  fixed.className = 'cash-fixed';
  const form = document.createElement('form');
@@ -2635,7 +2648,7 @@
  const btn = document.createElement('button');
  btn.type = 'submit';
  btn.className = 'cash-add';
- btn.textContent = '쓴 돈 추가';
+ btn.textContent = '지출 추가';
  form.appendChild(amountLabel);
  form.appendChild(memoLabel);
  form.appendChild(err);
@@ -2646,15 +2659,9 @@
  empty.textContent = '이 날 기록이 아직 없어요.';
  const list = document.createElement('ul');
  list.className = 'cash-list';
- [h, summary, fixed, form, empty, list].forEach(el => box.appendChild(el));
+ [h, fixed, form, empty, list].forEach(el => box.appendChild(el));
  }
 
- const spent = t.byDay[dayId] || 0;
- const left = day.plan - spent;
- box.querySelector('.cash-summary').textContent =
- '계획 ' + fmtThb(day.plan) + ' THB 중 ' + fmtThb(spent) + ' 사용, '
- + (left < 0 ? '계획보다 ' + fmtThb(-left) + ' 더 씀' : '남은 계획 ' + fmtThb(left))
- + ' (전체 남은 현금 ' + fmtThb(t.remaining) + ')';
 
  const fixed = box.querySelector('.cash-fixed');
  fixed.textContent = '';
