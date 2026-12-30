@@ -620,6 +620,40 @@
  .cash-fixed .cash-amt.is-in { color: #0b6b3a; }
  .cash-fixed .is-done .cash-what { color: var(--muted); text-decoration: line-through; }
  .cash-hint { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+ .day-cash {
+ margin-top: 2.5rem;
+ padding: 1.25rem;
+ background: var(--card);
+ border-top: 4px solid var(--marigold);
+ }
+ .day-cash h3 { font-weight: 700; font-size: 1rem; }
+ .day-cash .cash-fixed { margin-top: 0.75rem; }
+ .day-cash-form {
+ margin-top: 0.75rem;
+ display: grid;
+ grid-template-columns: 7.5rem 1fr;
+ gap: 0.75rem;
+ }
+ .day-cash-form label { display: block; font-size: 0.8125rem; font-weight: 600; }
+ .day-cash-form input {
+ display: block;
+ width: 100%;
+ margin-top: 0.25rem;
+ padding: 0.5rem 0.625rem;
+ border: 1.5px solid var(--muted);
+ border-radius: 6px;
+ background: #ffffff;
+ color: var(--ink);
+ font: inherit;
+ font-size: 1rem;
+ font-weight: 400;
+ }
+ @media (min-width: 640px) {
+ .day-cash-form { grid-template-columns: 9rem 1fr 9rem; align-items: end; }
+ .day-cash-form .cash-add,
+ .day-cash-form .cash-error { grid-column: auto; }
+ .day-cash-form .cash-error { grid-column: 1 / -1; }
+ }
  .cash-empty { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
  .cash-foot {
  margin-top: 1.5rem;
@@ -923,6 +957,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day1"></div>
  </section>
 
  <!-- ==================== DAY 2 ==================== -->
@@ -1037,6 +1074,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day2"></div>
  </section>
 
  <!-- ==================== DAY 3~6 ==================== -->
@@ -1110,6 +1150,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day3-6"></div>
  </section>
 
  <!-- ==================== DAY 7 ==================== -->
@@ -1222,6 +1265,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day7"></div>
  </section>
 
  <!-- ==================== DAY 8 ==================== -->
@@ -1332,6 +1378,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day8"></div>
  </section>
 
  <!-- ==================== DAY 9 ==================== -->
@@ -1448,6 +1497,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day9"></div>
  </section>
 
  <!-- ==================== DAY 10 ==================== -->
@@ -1628,6 +1680,9 @@
  </div>
  </div>
  </div>
+ 
+ <!-- 이 날 쓴 돈: 입력과 기록 (스크립트가 채운다) -->
+ <div class="day-cash" data-cash-day="day10"></div>
  </section>
 
  <!-- ==================== 예약·디파짓 요약 ==================== -->
@@ -2049,6 +2104,7 @@
  const el = cloneDoc.querySelector(sel);
  if (el) el.textContent = '';
  });
+ cloneDoc.querySelectorAll('.day-cash').forEach(el => { el.textContent = ''; });
  const cloneToast = cloneDoc.querySelector('#toast');
  if (cloneToast) cloneToast.classList.add('hidden');
  const cloneEditText = cloneDoc.querySelector('#editBtnText');
@@ -2345,27 +2401,7 @@
  // 정해진 지출 체크리스트 (체크 상태는 기록에서 읽는다: 기록을 삭제하면 체크도 풀린다)
  const fixedList = document.getElementById('cashFixedList');
  fixedList.textContent = '';
- CASH_FIXED.forEach(f => {
- const done = cashState.entries.some(e => e.fixed === f.id);
- const li = document.createElement('li');
- const label = document.createElement('label');
- if (done) label.className = 'is-done';
- const box = document.createElement('input');
- box.type = 'checkbox';
- box.checked = done;
- box.addEventListener('change', () => toggleFixedCash(f.id, box.checked));
- const what = document.createElement('span');
- what.className = 'cash-what';
- what.textContent = f.label;
- const amt = document.createElement('span');
- amt.className = 'cash-amt' + (f.type === 'in' ? ' is-in' : '');
- amt.textContent = (f.type === 'in' ? '+' : '−') + fmtThb(f.amount);
- label.appendChild(box);
- label.appendChild(what);
- label.appendChild(amt);
- li.appendChild(label);
- fixedList.appendChild(li);
- });
+ CASH_FIXED.forEach(f => fixedList.appendChild(fixedCashItem(f, '#cashFixedList')));
 
  // 날짜별 계획 대비 실제
  const body = document.getElementById('cashPlanBody');
@@ -2400,14 +2436,29 @@
  list.textContent = '';
  const sorted = cashState.entries.slice().sort((a, b) => b.ts - a.ts);
  document.getElementById('cashEmpty').classList.toggle('hidden', sorted.length > 0);
- sorted.forEach(e => {
+ sorted.forEach(e => list.appendChild(cashEntryRow(e, true)));
+
+ renderDayCash(t);
+ }
+
+ function fmtCashTime(ts) {
+ if (!ts) return '';
+ const parts = {};
+ new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+ .formatToParts(new Date(ts)).forEach(p => { parts[p.type] = p.value; });
+ return parts.month + '/' + parts.day + ' ' + parts.hour + ':' + parts.minute;
+ }
+
+ // 기록 한 줄. withDay: 전체 목록에서는 어느 날 기록인지도 함께 보여준다
+ function cashEntryRow(e, withDay) {
  const day = CASH_PLAN.find(d => d.id === e.day);
  const li = document.createElement('li');
  const text = document.createElement('span');
  text.textContent = e.memo || (e.type === 'in' ? '돌려받은 돈' : '쓴 돈');
  const when = document.createElement('span');
  when.className = 'cash-when';
- when.textContent = day ? day.label : '';
+ const stamp = fmtCashTime(e.ts);
+ when.textContent = withDay ? [day ? day.label : '', stamp ? stamp + ' 입력' : ''].filter(Boolean).join(', ') : (stamp ? stamp + ' 입력' : '');
  text.appendChild(when);
  const amt = document.createElement('span');
  amt.className = 'cash-amt' + (e.type === 'in' ? ' is-in' : '');
@@ -2421,8 +2472,135 @@
  li.appendChild(text);
  li.appendChild(amt);
  li.appendChild(del);
- list.appendChild(li);
+ return li;
+ }
+
+ function fixedCashItem(f, scope) {
+ const done = cashState.entries.some(e => e.fixed === f.id);
+ const li = document.createElement('li');
+ const label = document.createElement('label');
+ if (done) label.className = 'is-done';
+ const box = document.createElement('input');
+ box.type = 'checkbox';
+ box.checked = done;
+ box.setAttribute('data-fixed', f.id);
+ box.addEventListener('change', () => toggleFixedCash(f.id, box.checked, scope));
+ const what = document.createElement('span');
+ what.className = 'cash-what';
+ what.textContent = f.label;
+ const amt = document.createElement('span');
+ amt.className = 'cash-amt' + (f.type === 'in' ? ' is-in' : '');
+ amt.textContent = (f.type === 'in' ? '+' : '−') + fmtThb(f.amount);
+ label.appendChild(box);
+ label.appendChild(what);
+ label.appendChild(amt);
+ li.appendChild(label);
+ return li;
+ }
+
+ // 각 날짜 탭 맨 아래: 그날 쓴 돈 입력과 그날 기록
+ function renderDayCash(t) {
+ document.querySelectorAll('.day-cash').forEach(box => {
+ const dayId = box.getAttribute('data-cash-day');
+ const day = CASH_PLAN.find(d => d.id === dayId);
+ if (!day) return;
+
+ // 입력 칸은 한 번만 만든다 (다시 그릴 때 입력 중인 글자를 지우지 않도록)
+ if (!box.querySelector('form')) {
+ box.textContent = '';
+ const h = document.createElement('h3');
+ h.textContent = '이 날 쓴 돈';
+ const summary = document.createElement('p');
+ summary.className = 'cash-summary';
+ const fixed = document.createElement('ul');
+ fixed.className = 'cash-fixed';
+ const form = document.createElement('form');
+ form.className = 'day-cash-form';
+ form.noValidate = true;
+ const amountLabel = document.createElement('label');
+ amountLabel.textContent = '금액 (THB)';
+ const amountInput = document.createElement('input');
+ amountInput.type = 'number';
+ amountInput.inputMode = 'numeric';
+ amountInput.min = '1';
+ amountInput.step = '1';
+ amountInput.autocomplete = 'off';
+ amountInput.className = 'day-cash-amount';
+ amountLabel.appendChild(amountInput);
+ const memoLabel = document.createElement('label');
+ memoLabel.textContent = '메모';
+ const memoInput = document.createElement('input');
+ memoInput.type = 'text';
+ memoInput.maxLength = 40;
+ memoInput.autocomplete = 'off';
+ memoInput.placeholder = '예: 점심, 썽태우';
+ memoInput.className = 'day-cash-memo';
+ memoLabel.appendChild(memoInput);
+ const err = document.createElement('p');
+ err.className = 'cash-error hidden';
+ err.setAttribute('role', 'alert');
+ const btn = document.createElement('button');
+ btn.type = 'submit';
+ btn.className = 'cash-add';
+ btn.textContent = '쓴 돈 추가';
+ form.appendChild(amountLabel);
+ form.appendChild(memoLabel);
+ form.appendChild(err);
+ form.appendChild(btn);
+ form.addEventListener('submit', ev => addDayCashEntry(ev, dayId, form));
+ const empty = document.createElement('p');
+ empty.className = 'cash-empty';
+ empty.textContent = '이 날 기록이 아직 없어요.';
+ const list = document.createElement('ul');
+ list.className = 'cash-list';
+ [h, summary, fixed, form, empty, list].forEach(el => box.appendChild(el));
+ }
+
+ const spent = t.byDay[dayId] || 0;
+ const left = day.plan - spent;
+ box.querySelector('.cash-summary').textContent =
+ '계획 ' + fmtThb(day.plan) + ' THB 중 ' + fmtThb(spent) + ' 사용, '
+ + (left < 0 ? '계획보다 ' + fmtThb(-left) + ' 더 씀' : '남은 계획 ' + fmtThb(left))
+ + ' (전체 남은 현금 ' + fmtThb(t.remaining) + ')';
+
+ const fixed = box.querySelector('.cash-fixed');
+ fixed.textContent = '';
+ CASH_FIXED.filter(f => f.day === dayId).forEach(f => fixed.appendChild(fixedCashItem(f, '.day-cash[data-cash-day="' + dayId + '"]')));
+
+ const entries = cashState.entries.filter(e => e.day === dayId).sort((a, b) => b.ts - a.ts);
+ box.querySelector('.cash-empty').classList.toggle('hidden', entries.length > 0);
+ const list = box.querySelector('.cash-list');
+ list.textContent = '';
+ entries.forEach(e => list.appendChild(cashEntryRow(e, false)));
  });
+ }
+
+ function addDayCashEntry(event, dayId, form) {
+ event.preventDefault();
+ const amountInput = form.querySelector('.day-cash-amount');
+ const memoInput = form.querySelector('.day-cash-memo');
+ const err = form.querySelector('.cash-error');
+ const amount = Math.round(Number(amountInput.value));
+ if (!amountInput.value.trim() || !Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
+ err.textContent = '금액을 1 이상의 숫자로 입력하세요.';
+ err.classList.remove('hidden');
+ amountInput.focus();
+ return;
+ }
+ err.classList.add('hidden');
+ cashState.entries.push({
+ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+ day: dayId,
+ type: 'out',
+ amount,
+ memo: memoInput.value.trim().slice(0, 40),
+ ts: Date.now()
+ });
+ const saved = saveCash();
+ amountInput.value = '';
+ memoInput.value = '';
+ renderCash();
+ if (saved) showToast('기록을 추가했습니다. 남은 현금 ' + fmtThb(cashTotals().remaining) + ' THB');
  }
 
  function addCashEntry(event) {
@@ -2454,7 +2632,7 @@
  if (saved) showToast('기록을 추가했습니다. 남은 현금 ' + fmtThb(cashTotals().remaining) + ' THB');
  }
 
- function toggleFixedCash(fixedId, checked) {
+ function toggleFixedCash(fixedId, checked, scope) {
  const item = CASH_FIXED.find(f => f.id === fixedId);
  if (!item) return;
  cashState.entries = cashState.entries.filter(e => e.fixed !== fixedId);
@@ -2472,9 +2650,8 @@
  const saved = saveCash();
  renderCash();
  // 다시 그리면 체크박스가 새로 만들어지므로 키보드 사용자를 위해 초점을 돌려준다
- const boxes = document.querySelectorAll('#cashFixedList input');
- const index = CASH_FIXED.findIndex(f => f.id === fixedId);
- if (boxes[index]) boxes[index].focus({ preventScroll: true });
+ const again = document.querySelector((scope || '#cashFixedList') + ' input[data-fixed="' + fixedId + '"]');
+ if (again) again.focus({ preventScroll: true });
  if (saved) showToast((checked ? '반영했습니다. ' : '되돌렸습니다. ') + '남은 현금 ' + fmtThb(cashTotals().remaining) + ' THB');
  }
 
