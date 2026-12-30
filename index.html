@@ -5,13 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2027 방콕 &amp; 코타오 가족 여행 계획표</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
+ /* ---------- 토큰: 방콕(택시 핑크) · 코타오(라군) · 현금(매리골드) ---------- */
+ :root {
+ --gulf: #0c2b36;
+ --paper: #f3f7f5;
+ --card: #ffffff;
+ --ink: #12262d;
+ --muted: #55686f;
+ --rule: #cbd9d5;
+ --lagoon: #0a8f86;
+ --lagoon-ink: #07645f;
+ --taxi: #e0246f;
+ --taxi-ink: #b0124f;
+ --marigold: #f2a900;
+ --marigold-wash: #fff4d1;
+ --accent: var(--gulf);
+ --accent-ink: var(--gulf);
+ --display: 'Do Hyeon', 'IBM Plex Sans KR', sans-serif;
+ --text: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+ }
+ [data-place="bkk"] { --accent: var(--taxi); --accent-ink: var(--taxi-ink); }
+ [data-place="tao"] { --accent: var(--lagoon); --accent-ink: var(--lagoon-ink); }
+ [data-place="info"] { --accent: var(--gulf); --accent-ink: var(--gulf); }
+
  body {
- font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
- background-color: #f4f6f9;
- color: #1f2937;
+ font-family: var(--text);
+ background-color: var(--paper);
+ color: var(--ink);
  -webkit-tap-highlight-color: transparent;
+ }
+ .hidden { display: none !important; }
+ :focus-visible {
+ outline: 3px solid var(--marigold);
+ outline-offset: 2px;
  }
  .no-scrollbar::-webkit-scrollbar {
  display: none;
@@ -25,59 +53,435 @@
  }
  .tab-panel.active {
  display: block;
- animation: fadeIn 0.18s ease-out;
  }
  body.view-all-mode .tab-panel {
  display: block !important;
- margin-bottom: 2.25rem;
- }
- @keyframes fadeIn {
- from { opacity: 0; transform: translateY(4px); }
- to { opacity: 1; transform: translateY(0); }
+ margin-bottom: 3.5rem;
  }
  body.edit-mode [data-editable="true"] {
- outline: 2px dashed #3b82f6;
+ outline: 2px dashed var(--lagoon);
  outline-offset: 2px;
- border-radius: 6px;
- background-color: rgba(239, 246, 255, 0.55);
+ border-radius: 4px;
+ background-color: rgba(10, 143, 134, 0.07);
  cursor: text;
  }
  body.edit-mode [data-editable="true"]:focus {
- outline: 2px solid #2563eb;
+ outline: 2px solid var(--lagoon-ink);
  background-color: #ffffff;
+ color: var(--ink);
  }
+
+ /* ---------- 머리말 ---------- */
+ .hero {
+ background: var(--gulf);
+ color: #ffffff;
+ }
+ .hero-inner {
+ max-width: 60rem;
+ margin: 0 auto;
+ padding: 2rem 1.125rem 1.5rem;
+ }
+ .hero-top {
+ display: flex;
+ flex-direction: column;
+ gap: 1.25rem;
+ }
+ .hero-title {
+ font-family: var(--display);
+ font-weight: 400;
+ font-size: clamp(2rem, 7.2vw, 3.5rem);
+ line-height: 1.08;
+ letter-spacing: -0.01em;
+ max-width: 14em;
+ word-break: keep-all;
+ }
+ .hero-sub {
+ margin-top: 0.75rem;
+ font-size: 0.9375rem;
+ line-height: 1.6;
+ color: #b9d2d0;
+ }
+ .hero-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ }
+ .btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.375rem;
+ padding: 0.5rem 0.75rem;
+ border: 1px solid rgba(255, 255, 255, 0.28);
+ border-radius: 6px;
+ background: transparent;
+ color: #ffffff;
+ font-size: 0.8125rem;
+ font-weight: 600;
+ line-height: 1.2;
+ cursor: pointer;
+ }
+ .btn:hover { background: rgba(255, 255, 255, 0.12); }
+ .btn.is-on { background: var(--lagoon); border-color: var(--lagoon); }
+ .btn-primary {
+ background: var(--marigold);
+ border-color: var(--marigold);
+ color: var(--gulf);
+ }
+ .btn-primary:hover { background: #ffbe1f; }
+ .btn-primary.is-unlocked {
+ background: transparent;
+ border-color: rgba(255, 255, 255, 0.28);
+ color: #ffffff;
+ }
+ .btn-danger { border-color: #ff9db9; color: #ffd3e0; }
+ .hero-facts {
+ margin-top: 1.5rem;
+ padding-top: 1rem;
+ border-top: 1px solid rgba(255, 255, 255, 0.16);
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 0.375rem 2rem;
+ font-size: 0.8125rem;
+ line-height: 1.5;
+ color: #dbe8e6;
+ list-style: none;
+ }
+ .edit-banner {
+ margin-top: 1rem;
+ padding: 0.625rem 0.875rem;
+ border-left: 4px solid var(--marigold);
+ background: rgba(255, 255, 255, 0.08);
+ font-size: 0.8125rem;
+ line-height: 1.55;
+ color: #e7f0ee;
+ }
+ @media (min-width: 640px) {
+ .hero-inner { padding: 3rem 1.5rem 1.75rem; }
+ .hero-facts { grid-template-columns: 1fr 1fr; }
+ }
+ @media (min-width: 900px) {
+ .hero-top { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+ .hero-actions { justify-content: flex-end; max-width: 22rem; flex: none; }
+ }
+
+ /* ---------- 노선도 탭: 선의 색이 그날 머무는 곳 ---------- */
+ #tabBarWrapper {
+ position: sticky;
+ top: 0;
+ z-index: 40;
+ background: var(--card);
+ border-bottom: 1px solid var(--rule);
+ }
+ #tabNav {
+ max-width: 60rem;
+ margin: 0 auto;
+ display: flex;
+ overflow-x: auto;
+ padding: 0 0.5rem;
+ }
+ .tab-btn {
+ position: relative;
+ flex: none;
+ min-width: 4.75rem;
+ padding: 1.75rem 0.625rem 0.625rem;
+ background: none;
+ border: 0;
+ text-align: center;
+ color: var(--muted);
+ cursor: pointer;
+ }
+ .tab-btn::before {
+ content: '';
+ position: absolute;
+ left: 0;
+ right: 0;
+ top: 0.8125rem;
+ height: 4px;
+ background: var(--accent);
+ }
+ .tab-btn:first-child::before { left: 50%; }
+ .tab-btn.tab-last::before { right: 50%; }
+ .tab-btn::after {
+ content: '';
+ position: absolute;
+ left: 50%;
+ top: 0.9375rem;
+ width: 12px;
+ height: 12px;
+ transform: translate(-50%, -50%);
+ border-radius: 50%;
+ background: var(--card);
+ border: 3px solid var(--accent);
+ }
+ .tab-btn.active::after {
+ width: 18px;
+ height: 18px;
+ background: var(--accent);
+ border-color: var(--card);
+ box-shadow: 0 0 0 3px var(--accent);
+ }
+ .tab-date {
+ display: block;
+ font-family: var(--display);
+ font-size: 1.375rem;
+ line-height: 1;
+ color: var(--ink);
+ }
+ .tab-date small {
+ font-family: var(--text);
+ font-size: 0.6875rem;
+ font-weight: 500;
+ margin-left: 0.125rem;
+ color: var(--muted);
+ }
+ .tab-label {
+ display: block;
+ margin-top: 0.25rem;
+ font-size: 0.6875rem;
+ font-weight: 500;
+ white-space: nowrap;
+ }
+ .tab-btn.active .tab-date,
+ .tab-btn.active .tab-label { color: var(--accent-ink); }
+ .tab-btn.active .tab-label { font-weight: 700; }
+ .tab-btn.tab-info {
+ min-width: 0;
+ padding: 0.5rem 0.75rem;
+ align-self: center;
+ margin-left: 0.5rem;
+ border: 1px solid var(--rule);
+ border-radius: 6px;
+ }
+ .tab-btn.tab-info::before,
+ .tab-btn.tab-info::after { display: none; }
+ .tab-btn.tab-info .tab-label { margin: 0; font-size: 0.75rem; color: var(--ink); }
+ .tab-btn.tab-info.active { background: var(--gulf); border-color: var(--gulf); }
+ .tab-btn.tab-info.active .tab-label { color: #ffffff; }
+ .tab-btn.tab-info + .tab-info { margin-right: 0.5rem; }
+
+ /* ---------- 본문 ---------- */
+ #editableContainer {
+ max-width: 60rem;
+ margin: 0 auto;
+ padding: 1.75rem 1.125rem 0;
+ }
+ @media (min-width: 640px) {
+ #editableContainer { padding: 2.5rem 1.5rem 0; }
+ }
+ .day-head {
+ padding-bottom: 1rem;
+ margin-bottom: 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .day-title {
+ font-family: var(--display);
+ font-weight: 400;
+ font-size: clamp(1.5rem, 5vw, 2.25rem);
+ line-height: 1.2;
+ color: var(--ink);
+ word-break: keep-all;
+ }
+ .day-sub {
+ margin-top: 0.5rem;
+ font-size: 0.875rem;
+ line-height: 1.7;
+ color: var(--muted);
+ max-width: 46rem;
+ }
+
+ /* 챙길 현금 · 동선: 본문과 구분되는 띠 */
+ .note {
+ margin-bottom: 1rem;
+ padding: 0.875rem 1rem;
+ border-left: 6px solid var(--rule);
+ background: var(--card);
+ }
+ .note-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
+ #editableContainer .note ul { color: var(--ink); line-height: 1.65; }
+ .note-cash { border-left-color: var(--marigold); background: var(--marigold-wash); }
+ .note-route { border-left-color: var(--accent); }
+
+ /* 시간표: 실제 순서가 있는 일정이라 세로 선으로 잇는다 */
+ .timeline { margin-top: 1.75rem; }
+ .timeline > :not(.stop) { margin: 1rem 0; }
+ .stop {
+ position: relative;
+ display: grid;
+ grid-template-columns: 1fr;
+ row-gap: 0.25rem;
+ padding: 0 0 1.75rem 1.75rem;
+ }
+ .stop::before {
+ content: '';
+ position: absolute;
+ left: 5px;
+ top: 0.75rem;
+ bottom: -0.75rem;
+ width: 2px;
+ background: var(--rule);
+ }
+ .stop:last-child::before { display: none; }
+ .stop::after {
+ content: '';
+ position: absolute;
+ left: 0;
+ top: 0.3125rem;
+ width: 12px;
+ height: 12px;
+ border-radius: 50%;
+ background: var(--paper);
+ border: 3px solid var(--accent);
+ }
+ .stop-time {
+ font-family: var(--display);
+ font-size: 1.25rem;
+ line-height: 1.2;
+ color: var(--accent-ink);
+ font-variant-numeric: tabular-nums;
+ }
+ .stop-title {
+ font-weight: 700;
+ font-size: 1.0625rem;
+ line-height: 1.45;
+ color: var(--ink);
+ word-break: keep-all;
+ }
+ @media (min-width: 640px) {
+ .stop {
+ grid-template-columns: 8.5rem 1fr;
+ column-gap: 3rem;
+ padding-left: 0;
+ }
+ .stop-time { text-align: right; }
+ .stop::before { left: calc(8.5rem + 1.5rem - 1px); }
+ .stop::after { left: calc(8.5rem + 1.5rem - 6px); }
+ }
+ #editableContainer ul { line-height: 1.65; }
+ #editableContainer .text-gray-900,
+ #editableContainer .text-gray-700 { color: var(--ink); }
+ #editableContainer .text-gray-600,
+ #editableContainer .text-gray-500 { color: var(--muted); }
+ #editableContainer a {
+ color: var(--accent-ink);
+ font-weight: 600;
+ text-decoration: underline;
+ text-decoration-thickness: 1px;
+ text-underline-offset: 3px;
+ }
+ #editableContainer a:hover { text-decoration-thickness: 2px; }
+ .text-accent { color: var(--accent-ink); }
+
+ /* 예약 상태: 색이 곧 상태 */
+ .tag {
+ display: inline-block;
+ padding: 0.0625rem 0.5rem;
+ border: 1.5px solid currentColor;
+ border-radius: 999px;
+ font-size: 0.75rem;
+ font-weight: 600;
+ line-height: 1.5;
+ white-space: nowrap;
+ }
+ .tag-ok { color: #0b6b3a; }
+ .tag-info { color: #1d5c8a; }
+ .tag-warn { color: #8a5a00; }
+ .tag-event { color: var(--taxi-ink); }
+ .tag-neutral { color: var(--muted); }
+
+ .callout {
+ margin-top: 0.75rem;
+ padding: 0.75rem 0.875rem;
+ background: var(--card);
+ border-left: 3px solid var(--rule);
+ font-size: 0.8125rem;
+ line-height: 1.7;
+ color: var(--ink);
+ }
+ .callout-warn { border-left-color: var(--marigold); background: var(--marigold-wash); }
+ .callout-info { border-left-color: var(--accent); }
+ .callout-plain { border-left-style: dashed; }
+ @media (min-width: 640px) {
+ .callout { font-size: 0.875rem; }
+ }
+ .panel {
+ padding: 1.25rem;
+ background: var(--card);
+ border-top: 4px solid var(--accent);
+ }
+ #editableContainer table { font-variant-numeric: tabular-nums; }
+ #editableContainer thead tr,
+ #editableContainer tr.table-head {
+ background: none;
+ color: var(--ink);
+ border-bottom: 2px solid var(--ink);
+ }
+
+ #toast {
+ background: var(--gulf);
+ border-radius: 6px;
+ }
+ .modal-card {
+ background: var(--card);
+ border-top: 6px solid var(--marigold);
+ border-radius: 4px;
+ max-width: 24rem;
+ width: 100%;
+ padding: 1.5rem;
+ }
+ .modal-card h3 { font-family: var(--display); font-weight: 400; font-size: 1.375rem; color: var(--ink); }
+ .modal-input {
+ width: 100%;
+ padding: 0.625rem 0.875rem;
+ border: 1.5px solid var(--muted);
+ border-radius: 6px;
+ font-size: 1rem;
+ }
+ .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.25rem; }
+ .modal-btn {
+ padding: 0.5rem 0.875rem;
+ border-radius: 6px;
+ border: 1px solid var(--rule);
+ background: var(--card);
+ color: var(--ink);
+ font-size: 0.8125rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .modal-btn-primary { background: var(--gulf); border-color: var(--gulf); color: #ffffff; }
 
  .secret-field {
  display: inline-flex;
  align-items: center;
  padding: 0.05rem 0.4rem;
- border-radius: 0.375rem;
- background-color: rgba(15, 76, 129, 0.1);
- color: #0f4c81;
- font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ border-radius: 4px;
+ background-color: rgba(12, 43, 54, 0.09);
+ color: var(--gulf);
  font-size: 0.92em;
+ white-space: nowrap;
  cursor: pointer;
- transition: background-color 0.15s ease;
  user-select: none;
  }
- header .secret-field {
- background-color: rgba(255, 255, 255, 0.2);
+ .hero .secret-field {
+ background-color: rgba(255, 255, 255, 0.16);
  color: #ffffff;
  }
  .secret-field:hover {
- background-color: rgba(15, 76, 129, 0.2);
+ background-color: rgba(12, 43, 54, 0.18);
  }
- header .secret-field:hover {
- background-color: rgba(255, 255, 255, 0.3);
+ .hero .secret-field:hover {
+ background-color: rgba(255, 255, 255, 0.28);
  }
  .secret-field.unlocked {
  padding: 0;
  background-color: transparent;
  color: inherit;
- font-family: inherit;
  font-size: inherit;
+ white-space: normal;
  cursor: text;
  user-select: text;
+ }
+ @media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
  }
 
 </style>
@@ -85,16 +489,16 @@
 <body class="pb-16">
 
  <!-- 하단 토스트 알림 -->
- <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg">
+ <div id="toast" class="fixed bottom-5 right-5 z-50 hidden text-white text-sm font-medium px-4 py-3">
  저장되었습니다.
  </div>
 
 
  <!-- 개인정보 잠금 해제 모달 -->
  <div id="unlockModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" onclick="if(event.target===this) closeUnlockModal()">
- <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-gray-100">
+ <div class="modal-card">
  <div class="flex items-center justify-between mb-3">
- <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+ <h3 class="flex items-center gap-2">
  <span>🔐</span>
  <span>개인정보 잠금 해제</span>
  </h3>
@@ -105,148 +509,146 @@
  </p>
  <form onsubmit="submitUnlockPassword(event)" class="space-y-3">
  <div>
- <input id="unlockPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="패스워드 입력" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0f4c81] focus:border-[#0f4c81]" required>
+ <input id="unlockPasswordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="패스워드 입력" class="modal-input" required>
  <p id="unlockErrorMsg" class="hidden text-xs text-rose-600 font-medium mt-1.5"></p>
  </div>
- <div class="flex items-center justify-end gap-2 pt-1">
- <button type="button" onclick="closeUnlockModal()" class="px-3.5 py-2 text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition cursor-pointer">취소</button>
- <button id="unlockSubmitBtn" type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-[#0f4c81] hover:bg-[#155a96] rounded-lg transition cursor-pointer">잠금 해제</button>
+ <div class="modal-actions">
+ <button type="button" onclick="closeUnlockModal()" class="modal-btn">취소</button>
+ <button id="unlockSubmitBtn" type="submit" class="modal-btn modal-btn-primary">잠금 해제</button>
  </div>
  </form>
  </div>
  </div>
 
  <!-- 상단 헤더 -->
- <header class="bg-gradient-to-br from-[#0f4c81] via-[#155a96] to-[#1d6fa5] text-white shadow-md">
- <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-5">
- <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+ <header class="hero">
+ <div class="hero-inner">
+ <div class="hero-top">
  <div>
- <h1 class="text-xl sm:text-2xl font-bold tracking-tight" data-editable="true">2027 방콕 &amp; 코타오 가족 여행 계획표</h1>
- <p class="text-sm text-blue-100 mt-1" data-editable="true">2027. 01. 12 (화) ~ 01. 22 (금) · 9박 11일 · 3인 가족 (<span class="secret-field" data-secret-key="traveler_name" data-masked="🔒 •••••• •••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••• •••</span>)</p>
+ <h1 class="hero-title" data-editable="true">2027 방콕 &amp; 코타오 가족 여행 계획표</h1>
+ <p class="hero-sub" data-editable="true">2027. 01. 12 (화) ~ 01. 22 (금) · 9박 11일 · 3인 가족 (<span class="secret-field" data-secret-key="traveler_name" data-masked="🔒 •••••• •••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••• •••</span>)</p>
  </div>
 
  <!-- 컨트롤 버튼 그룹 -->
- <div class="flex flex-wrap items-center gap-2 self-start">
- <button id="toggleSecretBtn" type="button" onclick="handleSecretButtonClick()" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg shadow-sm transition cursor-pointer">
+ <div class="hero-actions">
+ <button id="toggleSecretBtn" type="button" onclick="handleSecretButtonClick()" class="btn btn-primary">
  <span id="secretBtnIcon">🔓</span>
  <span id="secretBtnText">개인정보 보기</span>
  </button>
- <button id="toggleViewAllBtn" type="button" onclick="toggleViewAllMode()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg border border-white/25 transition cursor-pointer">
+ <button id="toggleViewAllBtn" type="button" onclick="toggleViewAllMode()" class="btn">
  <span id="viewAllIcon">📋</span>
  <span id="viewAllText">전체 일정 한눈에 보기</span>
  </button>
- <button id="toggleEditBtn" type="button" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg border border-white/25 transition cursor-pointer">
+ <button id="toggleEditBtn" type="button" onclick="toggleEditMode()" class="btn">
  <span id="editIcon">✏️</span>
  <span id="editBtnText">일정 직접 수정</span>
  </button>
- <button id="downloadHtmlBtn" type="button" onclick="downloadCurrentHtml()" class="inline-flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg shadow-sm transition cursor-pointer">
+ <button id="downloadHtmlBtn" type="button" onclick="downloadCurrentHtml()" class="btn">
  <span>💾</span>
  <span>HTML 저장</span>
  </button>
- <button id="resetDataBtn" type="button" onclick="resetSavedData()" class="hidden inline-flex items-center gap-1 bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold px-2.5 py-2 rounded-lg transition cursor-pointer" title="초기 일정으로 복원">
+ <button id="resetDataBtn" type="button" onclick="resetSavedData()" class="hidden btn btn-danger" title="초기 일정으로 복원">
  <span>↺ 초기화</span>
  </button>
  </div>
  </div>
 
- <!-- 핵심 요약 배지 -->
- <div class="flex flex-wrap gap-2 mt-4">
- <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">✈️ 진에어 LJ001 / LJ002</span>
- <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🚗 인천공항 T2 AMANO 발렛 (<span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span>)</span>
- <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🚐 트립닷컴 픽업(<span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)·트립닷컴 샌딩(<span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)</span>
- <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🤿 코타오 다이브원 · 로터스 리조트 (5박)</span>
- <span class="bg-white/15 px-3 py-1 rounded-full text-xs font-medium">🏨 이스틴 그랜드 호텔 사톤 (3박)</span>
- <span class="bg-pink-500/30 border border-pink-300/40 px-3 py-1 rounded-full text-xs font-medium">🏮 태국 적십자 축제 (01/18~31)</span>
- </div>
+ <!-- 핵심 요약 -->
+ <ul class="hero-facts">
+ <li>✈️ 진에어 LJ001 / LJ002</li>
+ <li>🚗 인천공항 T2 AMANO 발렛 (<span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span>)</li>
+ <li>🚐 트립닷컴 픽업(<span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)·트립닷컴 샌딩(<span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>)</li>
+ <li>🤿 코타오 다이브원 · 로터스 리조트 (5박)</li>
+ <li>🏨 이스틴 그랜드 호텔 사톤 (3박)</li>
+ <li>🏮 태국 적십자 축제 (01/18~31)</li>
+ </ul>
 
  <!-- 편집 모드 안내 배너 -->
- <div id="editBanner" class="hidden mt-4 bg-blue-950/60 border border-blue-300/30 rounded-lg px-3.5 py-2.5 text-xs text-blue-100">
+ <div id="editBanner" class="hidden edit-banner">
  💡 <strong>편집 모드 활성화됨:</strong> 점선으로 표시된 일정 내용을 클릭해 직접 수정하거나 적십자 축제 타임테이블을 추가하세요. 변경사항은 브라우저에 자동 저장됩니다.
  </div>
  </div>
  </header>
 
  <!-- 상단 고정 일자별 탭 바 -->
- <div id="tabBarWrapper" class="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-xs">
- <nav id="tabNav" class="max-w-5xl mx-auto flex overflow-x-auto no-scrollbar px-2 sm:px-4" aria-label="일자별 일정 탭">
- <button type="button" data-tab="day1" onclick="switchTab('day1')" class="tab-btn active flex-none px-4 py-3 text-left sm:text-center border-b-2 border-[#0f4c81] text-[#0f4c81] bg-blue-50/60 font-bold text-sm transition cursor-pointer">
- DAY 1
- <span class="block text-[11px] font-normal text-gray-600 mt-0.5">01/12 (화) 방콕도착</span>
+ <div id="tabBarWrapper">
+ <nav id="tabNav" class="no-scrollbar" aria-label="일자별 일정 탭">
+ <button type="button" data-tab="day1" data-place="bkk" onclick="switchTab('day1')" class="tab-btn" aria-label="1월 12일 방콕 도착">
+ <span class="tab-date">12<small>화</small></span>
+ <span class="tab-label">방콕 도착</span>
  </button>
- <button type="button" data-tab="day2" onclick="switchTab('day2')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 2
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/13 (수) 코타오이동</span>
+ <button type="button" data-tab="day2" data-place="tao" onclick="switchTab('day2')" class="tab-btn" aria-label="1월 13일 코타오 이동">
+ <span class="tab-date">13<small>수</small></span>
+ <span class="tab-label">코타오 이동</span>
  </button>
- <button type="button" data-tab="day3-6" onclick="switchTab('day3-6')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 3~6
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/14~17 다이빙</span>
+ <button type="button" data-tab="day3-6" data-place="tao" onclick="switchTab('day3-6')" class="tab-btn" aria-label="1월 14–17일 다이빙">
+ <span class="tab-date">14–17</span>
+ <span class="tab-label">다이빙</span>
  </button>
- <button type="button" data-tab="day7" onclick="switchTab('day7')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 7
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/18 (월) 사톤복귀</span>
+ <button type="button" data-tab="day7" data-place="bkk" onclick="switchTab('day7')" class="tab-btn" aria-label="1월 18일 사톤 복귀">
+ <span class="tab-date">18<small>월</small></span>
+ <span class="tab-label">사톤 복귀</span>
  </button>
- <button type="button" data-tab="day8" onclick="switchTab('day8')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 8
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/19 (화) 적십자축제</span>
+ <button type="button" data-tab="day8" data-place="bkk" onclick="switchTab('day8')" class="tab-btn" aria-label="1월 19일 적십자 축제">
+ <span class="tab-date">19<small>화</small></span>
+ <span class="tab-label">적십자 축제</span>
  </button>
- <button type="button" data-tab="day9" onclick="switchTab('day9')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 9
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/20 (수) 왕궁·아이콘</span>
+ <button type="button" data-tab="day9" data-place="bkk" onclick="switchTab('day9')" class="tab-btn" aria-label="1월 20일 왕궁·아이콘">
+ <span class="tab-date">20<small>수</small></span>
+ <span class="tab-label">왕궁·아이콘</span>
  </button>
- <button type="button" data-tab="day10" onclick="switchTab('day10')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- DAY 10
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">01/21 (목) 쿠킹·출국</span>
+ <button type="button" data-tab="day10" data-place="bkk" onclick="switchTab('day10')" class="tab-btn tab-last" aria-label="1월 21일 쿠킹·출국">
+ <span class="tab-date">21<small>목</small></span>
+ <span class="tab-label">쿠킹·출국</span>
  </button>
- <button type="button" data-tab="bookings" onclick="switchTab('bookings')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- 예약·디파짓
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">확정번호·가이드</span>
+ <button type="button" data-tab="bookings" data-place="info" onclick="switchTab('bookings')" class="tab-btn tab-info">
+ <span class="tab-label">예약·디파짓</span>
  </button>
- <button type="button" data-tab="budget" onclick="switchTab('budget')" class="tab-btn flex-none px-4 py-3 text-left sm:text-center border-b-2 border-transparent text-gray-500 hover:text-[#0f4c81] hover:bg-gray-50 font-semibold text-sm transition cursor-pointer">
- 예상 경비표
- <span class="block text-[11px] font-normal text-gray-400 mt-0.5">6만바트 운용</span>
+ <button type="button" data-tab="budget" data-place="info" onclick="switchTab('budget')" class="tab-btn tab-info">
+ <span class="tab-label">예상 경비</span>
  </button>
  </nav>
  </div>
 
  <!-- 메인 일정 콘텐츠 영역 -->
- <main id="editableContainer" class="max-w-5xl mx-auto px-4 sm:px-6 mt-6">
+ <main id="editableContainer">
 
  <!-- ==================== DAY 1 ==================== -->
- <section id="day1" class="tab-panel active">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 1] 방콕 도착 및 카오산 체크인 (2027. 01. 12 화요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">출국 전 eSIM 사전 등록 ➔ 인천 출발 ➔ 방콕 도착 후 eSIM 개통 &amp; 트립닷컴 공항 픽업(<span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>) ➔ 람부뜨리 하우스</p>
+ <section id="day1" data-place="bkk" class="tab-panel active">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 1] 방콕 도착 및 카오산 체크인 (2027. 01. 12 화요일)</h2>
+ <p class="day-sub" data-editable="true">출국 전 eSIM 사전 등록 ➔ 인천 출발 ➔ 방콕 도착 후 eSIM 개통 &amp; 트립닷컴 공항 픽업(<span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>) ➔ 람부뜨리 하우스</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 500 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 500 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>람부뜨리 하우스 디파짓</strong> 500 THB (500바트 1장) · 체크아웃 때 전액 환급</li>
  <li><strong>그 외</strong> 공항 픽업·숙박 모두 선결제라 현금 쓸 곳은 거의 없어요</li>
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.6818969,100.7468694&destination=13.7595511,100.498219&travelmode=driving" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">수완나품 공항 ➔ 람부뜨리 하우스 (픽업 차량)</a></li>
  </ul>
  </div>
 
- <div class="space-y-3">
+ <div class="timeline">
  <!-- 출국 전 eSIM 사전 설치 -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-sky-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-sky-700 text-sm" data-editable="true">출국 전 (한국)</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">출국 전 (한국)</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">유심사 태국 eSIM 3개 사전 발급 및 QR 등록</h3>
- <span class="bg-sky-100 text-sky-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">주문완료</span>
+ <h3 class="stop-title" data-editable="true">유심사 태국 eSIM 3개 사전 발급 및 QR 등록</h3>
+ <span class="tag tag-info">주문완료</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>주문번호</strong>: <span class="secret-field" data-secret-key="esim_order" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span> · <strong>발급 기한</strong>: 구매일로부터 180일 이내 (<strong>2027-05-26까지</strong>)</li>
  <li><strong>상품명</strong>: 태국 11일 / 매일 1GB 이후 저속 무제한 × 3개 (국내 및 현지 설치 가능)</li>
  </ul>
- <div class="mt-3 p-3 bg-sky-50 border border-sky-200 rounded-lg text-xs sm:text-sm text-sky-950" data-editable="true">
+ <div class="callout callout-info" data-editable="true">
  <strong>📲 한국 출국 전 사전 설치 방법:</strong><br>
  1. 유심사 메일 또는 마이페이지에서 가족 3명 각각의 eSIM QR코드를 발급받습니다.<br>
  2. 출국 전 한국(Wi-Fi 연결 상태)에서 각 스마트폰 설정 ➔ 셀룰러/모바일 네트워크 ➔ <strong>eSIM 추가(QR 스캔)</strong>로 미리 등록해 둡니다.<br>
@@ -256,12 +658,12 @@
  </div>
 
  <!-- 14:30 ~ 15:30 -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">14:30 ~ 15:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">14:30 ~ 15:30</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">인천공항 T2 AMANO 발렛 주차 접수 및 탑승 수속</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">발렛예약확정</span>
+ <h3 class="stop-title" data-editable="true">인천공항 T2 AMANO 발렛 주차 접수 및 탑승 수속</h3>
+ <span class="tag tag-ok">발렛예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>발렛 업체 / 장소</strong>: AMANO 주차대행서비스 (인천국제공항 제2여객터미널 T2 · 인천 중구 제2터미널대로 446)</li>
@@ -272,12 +674,12 @@
  </div>
 
  <!-- 15:30 ~ 17:00 -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">15:30 ~ 17:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">15:30 ~ 17:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">인천공항 T2 출국 라운지 이용</h3>
- <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">라운지이용</span>
+ <h3 class="stop-title" data-editable="true">인천공항 T2 출국 라운지 이용</h3>
+ <span class="tag tag-info">라운지이용</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>이용 카드</strong>: <strong>삼성카드 THE 1</strong> &amp; <strong>KB국민 노리2 체크카드 (Global)</strong></li>
@@ -288,10 +690,10 @@
  </div>
 
  <!-- 17:20 ~ 21:35 -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">17:20 ~ 21:35</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">17:20 ~ 21:35</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[비행] 진에어 LJ001편 (ICN ➔ BKK)</h3>
+ <h3 class="stop-title" data-editable="true">[비행] 진에어 LJ001편 (ICN ➔ BKK)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>소요 시간: 약 6시간 15분 (태국 현지 시각 21:35 도착)</li>
  </ul>
@@ -299,15 +701,15 @@
  </div>
 
  <!-- 21:35 ~ 22:00 -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">21:35 ~ 22:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">21:35 ~ 22:00</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">방콕 수완나품 국제공항 입국 수속 및 eSIM 현지 개통</h3>
+ <h3 class="stop-title" data-editable="true">방콕 수완나품 국제공항 입국 수속 및 eSIM 현지 개통</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>입국 심사</strong>: 태국 첫 입국이라 <strong>직원 입국심사 카운터</strong> 이용 (도착 자동 게이트는 같은 여권으로 기존 태국 입국·생체등록 이력이 있어야 함) · <strong>TDAC(태국 디지털 입국카드)</strong>는 입국 3일 전부터 <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">공식 사이트</a>에서 3명 모두 제출(무료)</li>
  <li>수하물 수령 및 바트 현금 확인 (장소: Suvarnabhumi Airport)</li>
  </ul>
- <div class="mt-3 p-3 bg-sky-50 border border-sky-200 rounded-lg text-xs sm:text-sm text-sky-950" data-editable="true">
+ <div class="callout callout-info" data-editable="true">
  <strong>📶 방콕 착륙 직후 eSIM 개통 4단계 (로밍 요금 방지 필수):</strong><br>
  ① 기존 한국 유심(메인)의 <strong>'데이터 로밍'을 끔(OFF)</strong>으로 설정합니다.<br>
  ② 미리 등록해 둔 <strong>태국 eSIM(여행용) 회선을 '켬(ON)'</strong>으로 전환합니다.<br>
@@ -318,21 +720,21 @@
  </div>
 
  <!-- 22:20 ~ 23:20 (트립닷컴 공항 픽업 확정) -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">22:20 ~ 23:20</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">22:20 ~ 23:20</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">공항 픽업 차량 이동 (트립닷컴 컴포트 플러스)</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">공항 픽업 차량 이동 (트립닷컴 컴포트 플러스)</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><strong>트립닷컴 예약번호</strong>: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong> (PIN: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="pickup_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong>) · <strong>픽업 일시</strong>: 2027. 01. 12 (화) <strong>22:20</strong> (태국 현지시간 / 진에어 LJ001 21:35 도착 기준)</li>
+ <li><strong>트립닷컴 예약번호</strong>: <strong class="text-accent"><span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong> (PIN: <strong class="text-accent"><span class="secret-field" data-secret-key="pickup_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong>) · <strong>픽업 일시</strong>: 2027. 01. 12 (화) <strong>22:20</strong> (태국 현지시간 / 진에어 LJ001 21:35 도착 기준)</li>
  <li><strong>항공편명 / 승객</strong>: 진에어 <strong>LJ001</strong> (21:35 도착) · 성인 3명 · <strong>결제 금액</strong>: 26,847원 (세금·기타 요금 포함)</li>
  <li><strong>운영업체 / 연락처</strong>: Trip.com Transfers (전화: 0838618193 / 이메일: tanpimon.yt2022@gmail.com / 트립닷컴 예약 페이지 온라인 채팅 지원)</li>
  <li><strong>차종 / 정원</strong>: 컴포트 플러스 · <strong>최대 성인 4명</strong> · <strong>수하물 4개</strong> (28인치 2개 대응)</li>
  <li><strong>출발 - 도착</strong>: 수완나품 국제공항 (BKK) ➔ 람부트리 하우스 (323 Ram Buttri Aly)</li>
  </ul>
- <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-900" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>⏱️ 공항 픽업 안내 및 무료 대기 규정:</strong><br>
  • <strong>기사 정보:</strong> 서비스 제공업체(Trip.com Transfers)가 2027-01-12 22:20(현지 시간) 이전에 담당 기사 정보를 업데이트할 예정입니다. 픽업 시간까지 기사 정보가 업데이트되지 않으면 전액 환불 및 보상 제공.<br>
  • <strong>무료 대기 시간:</strong> 항공편 지연 시 <strong>무제한 무료 대기</strong> (트립닷컴 공항 픽업 정책).<br>
@@ -343,19 +745,19 @@
  </div>
 
  <!-- 23:20 ~ -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">23:20 ~</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">23:20 ~</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">람부뜨리 하우스 체크인 및 휴식</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">람부뜨리 하우스 체크인 및 휴식</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>숙소</strong>: 람부뜨리 하우스 (Rambuttri House) · 예약자: <span class="secret-field" data-secret-key="traveler_name" data-masked="🔒 •••••• •••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••• •••</span></li>
  <li><strong>주소</strong>: 323 Soi Ram Buttri, Khwaeng Talat Yot, Khet Phra Nakhon, Bangkok 10200</li>
  <li><strong>아고다 예약번호</strong>: <span class="secret-field" data-secret-key="agoda_res" data-masked="🔒 ••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••</span> / 객실: Standard Triple (성인 2 + 아동 1)</li>
  </ul>
- <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-900" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>체크포인트:</strong> 금연실·큰 침대 요청 승인 완료 / 현장 소액 디파짓 대비 약 500 THB 현금 지참 / 무료취소: 01/11(월) 23:59 이전 / 익일 새벽 04:45 기상 대비 즉시 취침
  </div>
  </div>
@@ -364,14 +766,14 @@
  </section>
 
  <!-- ==================== DAY 2 ==================== -->
- <section id="day2" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 2] 방콕 ➔ 코타오 이동 및 다이브원 체크인 (2027. 01. 13 수요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">롬프라야 VIP 버스 &amp; 고속 페리 ➔ 코타오 매핫 부두 ➔ 다이브원 꼬따오 체크인</p>
+ <section id="day2" data-place="tao" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 2] 방콕 ➔ 코타오 이동 및 다이브원 체크인 (2027. 01. 13 수요일)</h2>
+ <p class="day-sub" data-editable="true">롬프라야 VIP 버스 &amp; 고속 페리 ➔ 코타오 매핫 부두 ➔ 다이브원 꼬따오 체크인</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 1,860 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1,860 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>숙소·장비 디파짓</strong> 1,000 THB (500바트 2장) · 1/18 체크아웃 때 환급</li>
  <li><strong>다이브원 잔금·숙박은 마지막 날</strong> 1/18 체크아웃 때 결제 (30,700 + 10,500 = 41,200 THB) · 1,000바트권은 그날까지 손대지 않고 따로 보관</li>
@@ -381,8 +783,8 @@
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7595511,100.498219&destination=13.7593248,100.4986262&travelmode=walking" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">람부뜨리 하우스 ➔ 롬프라야 카오산 카운터 (도보)</a></li>
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=10.0847945,99.8242748&destination=10.09905,99.8292765&travelmode=driving" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">매핫 부두 ➔ 다이브원 (픽업 차량)</a></li>
@@ -391,23 +793,23 @@
  </ul>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">04:45 ~ 05:20</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">04:45 ~ 05:20</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">기상 및 람부뜨리 하우스 신속 체크아웃</h3>
+ <h3 class="stop-title" data-editable="true">기상 및 람부뜨리 하우스 신속 체크아웃</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>체크아웃(디파짓 환급 확인) 후 <strong>숙소 바로 앞</strong> 롬프라야 카오산 카운터로 이동 (걸어서 1분 이내 · 택시 불필요)</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">05:20 ~ 06:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">05:20 ~ 06:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">롬프라야 카오산 오피스 티켓·수하물 체크인</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">롬프라야 카오산 오피스 티켓·수하물 체크인</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>장소: Lomprayah Bangkok (154 Thanon Ram Buttri, Khwaeng Talat Yot, Bangkok 10200) — 람부뜨리 하우스 바로 앞</li>
@@ -416,32 +818,32 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">06:00 ~ 13:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">06:00 ~ 13:00</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[육로] 롬프라야 VIP 버스 이동</h3>
+ <h3 class="stop-title" data-editable="true">[육로] 롬프라야 VIP 버스 이동</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>방콕 카오산 06:00 출발 ➔ 춤폰 퉁마캄너이 부두 약 12:45 도착 (중간 휴게소 정차)</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">13:00 ~ 14:45</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">13:00 ~ 14:45</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[해상] 롬프라야 고속 페리 이동</h3>
+ <h3 class="stop-title" data-editable="true">[해상] 롬프라야 고속 페리 이동</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>춤폰 부두 13:00 출항 ➔ 코타오 매핫 부두(Mae Haad Pier) 14:45 도착 예정</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">14:45 ~ 15:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">14:45 ~ 15:30</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">코타오 매핫 부두 도착 및 다이브원 픽업 미팅</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">픽업확정</span>
+ <h3 class="stop-title" data-editable="true">코타오 매핫 부두 도착 및 다이브원 픽업 미팅</h3>
+ <span class="tag tag-ok">픽업확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>부두 하선 시 코타오 환경 입도세 납부 (1인 20 THB × 3인 = <strong>60 THB 현금</strong>)</li>
@@ -450,12 +852,12 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">15:30 ~ 17:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">15:30 ~ 17:30</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">다이브원 꼬따오(Dive One) 체크인 및 장비 피팅</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">5박+4일다이빙확정</span>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오(Dive One) 체크인 및 장비 피팅</h3>
+ <span class="tag tag-ok">5박+4일다이빙확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>확정 숙소</strong>: 로터스 리조트 (Lotus Paradise Resort · 9/9 Moo 1, 사이리 비치) · 프리미엄 에어컨룸(1,600 THB/박) + 엑스트라베드(500 THB/박) · 5박 (01/13 체크인 ~ 01/18 체크아웃) · 다이브원에서 도보 약 1분(90m)</li>
@@ -465,10 +867,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">17:30 ~</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">17:30 ~</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">사이리 비치 일몰 감상 및 저녁 식사</h3>
+ <h3 class="stop-title" data-editable="true">사이리 비치 일몰 감상 및 저녁 식사</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>해변가 로컬 식당에서 저녁 식사 후 익일 첫 보트 다이빙을 위한 휴식</li>
  </ul>
@@ -478,22 +880,22 @@
  </section>
 
  <!-- ==================== DAY 3~6 ==================== -->
- <section id="day3-6" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 3 ~ DAY 6] 코타오 스쿠버다이빙 일정 (2027. 01. 14 목 ~ 01. 17 일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양 (4일간)</p>
+ <section id="day3-6" data-place="tao" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 3 ~ DAY 6] 코타오 스쿠버다이빙 일정 (2027. 01. 14 목 ~ 01. 17 일)</h2>
+ <p class="day-sub" data-editable="true">다이브원 꼬따오(Dive One) 펀다이빙 &amp; 섬 휴양 (4일간)</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 1일 1,100 THB × 4일 = 4,400 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 1일 1,100 THB × 4일 = 4,400 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>하루 1,100 THB</strong> 500바트 2장 + 100바트 1장 · 점심·저녁·간식·편의점</li>
  <li><strong>4일 합계</strong> 4,400 THB · 팁·썽태우는 예비 봉투에서 꺼내요</li>
  </ul>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 mb-4 border border-rose-200 shadow-xs">
- <h3 class="font-bold text-rose-900 text-base" data-editable="true">🍽️ 코타오 식당 추천 (로터스 리조트 기준)</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🍽️ 코타오 식당 추천 (로터스 리조트 기준)</h3>
  <p class="text-xs text-gray-500 mt-1" data-editable="true">2026-12-28 구글맵 평점·영업시간 기준 · 도보 시간은 로터스 리조트에서 출발 · 이름을 누르면 구글맵 위치가 열려요</p>
  <ul class="mt-2 space-y-1.5 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><a href="https://maps.google.com/?cid=6839699200119528316" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">Krua Siam (Koh Tao)</a> ★4.9 (782) · 타이 가정식 · 도보 1~2분 · 12:00~23:30</li>
@@ -507,12 +909,12 @@
  </ul>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 mb-4 border border-teal-200 shadow-xs">
- <h3 class="font-bold text-teal-900 text-base" data-editable="true">🤿 다이빙 패키지 내역 (3인)</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🤿 다이빙 패키지 내역 (3인)</h3>
  <div class="overflow-x-auto mt-2">
  <table class="w-full text-left border-collapse text-sm" data-editable="true">
  <thead>
- <tr class="bg-slate-50 text-[#0f4c81] border-b border-gray-200">
+ <tr class="table-head">
  <th class="py-2 px-2 font-bold">항목</th>
  <th class="py-2 px-2 font-bold text-right whitespace-nowrap">1인</th>
  <th class="py-2 px-2 font-bold text-right whitespace-nowrap">3인 합계</th>
@@ -531,18 +933,18 @@
  </div>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">DAY 3 ~ 6<br>(01/14 ~ 01/17)</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">DAY 3 ~ 6<br>(01/14 ~ 01/17)</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">다이브원 꼬따오 펀다이빙 및 가족 자유 휴양</h3>
+ <h3 class="stop-title" data-editable="true">다이브원 꼬따오 펀다이빙 및 가족 자유 휴양</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>4일 다이빙 구성</strong>: 하루는 <strong>세일락(Sail Rock) 트립</strong> · 나머지 3일 중 2일은 <strong>오전 2다이빙</strong>, 1일은 <strong>오전 2다이빙 + 야간 1다이빙</strong> (춤폰 피나클, 낭유안 인근 등)</li>
  <li>어느 날 어떤 구성이 될지는 <strong>현장(다이브원)에서 정해짐</strong> — 날짜별 배정은 가서 확인</li>
  <li>다이빙 종료 후 사이리 비치 카페, 야시장 먹거리, 타이 마사지 등 여유로운 자유 일정</li>
  <li><strong>장비 반납 (01/17 일요일 오후)</strong>: 마지막 다이빙 후 렌탈 장비 반납 · 잔금(예약금 제외 <strong>약 30,700 THB</strong>)과 숙박비는 1/18 체크아웃 때 현금 정산</li>
  </ul>
- <div class="mt-3 p-3 bg-slate-50 border border-dashed border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800" data-editable="true">
+ <div class="callout callout-plain" data-editable="true">
  <strong>🤿 코타오 다이빙 &amp; 통신 팁:</strong> 육상 및 근해 포인트에서는 AIS/True 통신망이 안정적이며, 외해(춤폰·세일락) 이동 시에는 일시적으로 신호가 약해질 수 있습니다. 마지막 다이빙 종료 후 귀국/방콕 복귀 비행까지 최소 24시간 이상 수면 휴식 시간이 확보되어 안전합니다.
  </div>
  </div>
@@ -551,14 +953,14 @@
  </section>
 
  <!-- ==================== DAY 7 ==================== -->
- <section id="day7" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 7] 코타오 ➔ 방콕 복귀 및 사톤 체크인 (2027. 01. 18 월요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">롬프라야 페리·버스 복귀 ➔ 이스틴 그랜드 호텔 사톤 체크인 ➔ 랍우본 심야 저녁</p>
+ <section id="day7" data-place="bkk" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 7] 코타오 ➔ 방콕 복귀 및 사톤 체크인 (2027. 01. 18 월요일)</h2>
+ <p class="day-sub" data-editable="true">롬프라야 페리·버스 복귀 ➔ 이스틴 그랜드 호텔 사톤 체크인 ➔ 랍우본 심야 저녁</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 43,700 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 43,700 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>다이브원 잔금</strong> 30,700 THB (1,000바트 30장 + 500바트 1장 + 100바트 2장)</li>
  <li><strong>코타오 숙박 5박 (로터스 리조트)</strong> 10,500 THB (1,000바트 10장 + 500바트 1장)</li>
@@ -570,8 +972,8 @@
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7593248,100.4986262&destination=13.7184244,100.5219452&travelmode=driving" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">롬프라야 카오산 카운터 ➔ 이스틴 그랜드 사톤 (차량)</a></li>
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=10.098613,99.8285499&destination=10.0847945,99.8242748&travelmode=driving" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">로터스 리조트 ➔ 매핫 부두 (차량)</a></li>
@@ -579,79 +981,79 @@
  </ul>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">08:30 ~ 09:30</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">08:30 ~ 09:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">코타오 숙소(로터스 리조트) 체크아웃 및 매핫 부두 이동</h3>
+ <h3 class="stop-title" data-editable="true">코타오 숙소(로터스 리조트) 체크아웃 및 매핫 부두 이동</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>로터스 리조트 체크아웃 · 디파짓(약 1,000 THB) 환급 확인 후 매핫 부두로 이동</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">09:30 ~ 10:15</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">09:30 ~ 10:15</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">롬프라야 매핫 부두 오피스 체크인</h3>
+ <h3 class="stop-title" data-editable="true">롬프라야 매핫 부두 오피스 체크인</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>바우처(No. <span class="secret-field" data-secret-key="lomprayah_voucher" data-masked="🔒 ••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••</span>)</strong> 제시 후 방콕행 티켓 수령 및 페리 탑승 대기</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">10:15 ~ 13:15</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">10:15 ~ 13:15</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[해상] 롬프라야 고속 페리 (코타오 ➔ 춤폰 부두)</h3>
+ <h3 class="stop-title" data-editable="true">[해상] 롬프라야 고속 페리 (코타오 ➔ 춤폰 부두)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>10:15 출항 ➔ 춤폰 부두 하선 후 방콕행 VIP 버스 환승</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">13:15 ~ 20:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">13:15 ~ 20:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[육로] 롬프라야 VIP 버스 (춤폰 ➔ 방콕 카오산)</h3>
+ <h3 class="stop-title" data-editable="true">[육로] 롬프라야 VIP 버스 (춤폰 ➔ 방콕 카오산)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>약 20:30 방콕 카오산 로드 도착 예정</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">20:30 ~ 21:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">20:30 ~ 21:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">방콕 카오산 ➔ 사톤 호텔 이동</h3>
+ <h3 class="stop-title" data-editable="true">방콕 카오산 ➔ 사톤 호텔 이동</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>그랩(Grab) 또는 볼트(Bolt) 호출 이동 (약 20~25분 소요)</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">21:30 ~ 22:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">21:30 ~ 22:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">이스틴 그랜드 호텔 사톤 체크인</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">이스틴 그랜드 호텔 사톤 체크인</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>숙소</strong>: Eastin Grand Hotel Sathorn (33/1 S Sathon Rd, Yan Nawa, Sathon, Bangkok 10120)</li>
  <li><strong>예약번호</strong>: 트립닷컴 <span class="secret-field" data-secret-key="trip_res" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span> (PIN: <span class="secret-field" data-secret-key="hotel_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span>) / 호텔 확정번호 <span class="secret-field" data-secret-key="hotel_conf" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span></li>
  <li><strong>객실/포함</strong>: Sky Superior Triple Room (싱글침대 3개, 3박 연박) · 3인 조식 포함(06:00~11:30)</li>
  </ul>
- <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-900" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>필수 규정:</strong> ① 체크인 시 <strong>디파짓 총 1,000 THB</strong> 결제 필수 (현금은 체크아웃 시 즉시 환급 / 카드 환불은 2~4주 소요) ② <strong>두리안 호텔 내 반입 절대 금지</strong> (무료취소: 2026/12/28 23:59 이전)
  </div>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">22:00 ~ 23:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">22:00 ~ 23:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[도보 2~3분] 늦은 저녁 식사: 랍우본 (Lab Ubon)</h3>
+ <h3 class="stop-title" data-editable="true">[도보 2~3분] 늦은 저녁 식사: 랍우본 (Lab Ubon)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>위치</strong>: BTS 수라삭(Surasak)역 3번 출구 인근 (새벽 2~3시까지 심야 영업)</li>
  <li><strong>추천 메뉴</strong>: 커무양(항정살 구이), 쏨땀 타이, 랍무, 찰밥, 맥주</li>
@@ -663,14 +1065,14 @@
  </section>
 
  <!-- ==================== DAY 8 ==================== -->
- <section id="day8" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 8] 사톤/실롬 사원 산책, 족발덮밥 &amp; 태국 적십자 축제 (2027. 01. 19 화요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">호텔 조식 ➔ 왓 캑 &amp; 족발덮밥 &amp; 왓 얀나와 ➔ 다오룽 저녁 ➔ 룸피니 공원 적십자 축제</p>
+ <section id="day8" data-place="bkk" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 8] 사톤/실롬 사원 산책, 족발덮밥 &amp; 태국 적십자 축제 (2027. 01. 19 화요일)</h2>
+ <p class="day-sub" data-editable="true">호텔 조식 ➔ 왓 캑 &amp; 족발덮밥 &amp; 왓 얀나와 ➔ 다오룽 저녁 ➔ 룸피니 공원 적십자 축제</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 2,000 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 2,000 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>BTS</strong> 3인 75 THB (수라삭 ➔ 살라댕) + 수라삭 복귀분 약 100 THB</li>
  <li><strong>점심 카오카무 족발덮밥</strong> 500 THB (500바트 1장)</li>
@@ -679,29 +1081,29 @@
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7184244,100.5219452&destination=13.7184244,100.5219452&waypoints=13.7242482,100.5229171%7C13.7194428,100.5166856%7C13.7172642,100.5137964&travelmode=walking" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">오전 산책: 이스틴 ➔ 왓 캑 ➔ 카오카무 트록숭 ➔ 왓 얀나와 ➔ 이스틴 (도보)</a></li>
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7184244,100.5219452&destination=13.7314281,100.5416984&waypoints=13.7219643,100.5260168&travelmode=walking" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">저녁: 이스틴 ➔ 다오룽 사톤 12 ➔ 룸피니 공원 (도보)</a></li>
  </ul>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">08:30 ~ 10:45</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">08:30 ~ 10:45</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 조식 및 여유로운 아침 휴식</h3>
+ <h3 class="stop-title" data-editable="true">호텔 조식 및 여유로운 아침 휴식</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>조식당 운영 시간: 06:00 ~ 11:30 (포함 내역)</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">10:45 ~ 11:35</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">10:45 ~ 11:35</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[도보 10분] 왓 캑 (Sri Maha Mariamman Temple)</h3>
+ <h3 class="stop-title" data-editable="true">[도보 10분] 왓 캑 (Sri Maha Mariamman Temple)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>화려한 남인도 양식 힌두 사원 (입장료 무료 / 본당 내부 사진 촬영 금지)</li>
  <li>주소: 2 Pan Rd, Silom, Bang Rak, Bangkok 10500</li>
@@ -709,10 +1111,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">11:35 ~ 12:35</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">11:35 ~ 12:35</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[도보 9분] 점심 식사: 카오카무 쩍숭 방락</h3>
+ <h3 class="stop-title" data-editable="true">[도보 9분] 점심 식사: 카오카무 쩍숭 방락</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>50년 전통 족발덮밥 맛집 (족발덮밥 + 반숙계란/곱창 추가 추천)</li>
  <li>주소: 106/5 Soi Charoen Wiang, Silom, Bang Rak, Bangkok 10500</li>
@@ -720,10 +1122,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">12:35 ~ 13:20</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">12:35 ~ 13:20</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[도보 7분] 왓 얀나와 (Wat Yannawa)</h3>
+ <h3 class="stop-title" data-editable="true">[도보 7분] 왓 얀나와 (Wat Yannawa)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>거대한 정크선(배) 모양의 불탑 사원 관람 (입장료 무료)</li>
  <li>주소: 40 Charoen Krung Rd, Yan Nawa, Sathon, Bangkok 10120</li>
@@ -731,20 +1133,20 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">13:20 ~ 17:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">13:20 ~ 17:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 복귀 및 14층 수영장 오후 힐링</h3>
+ <h3 class="stop-title" data-editable="true">호텔 복귀 및 14층 수영장 오후 힐링</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>사판탁신역 ➔ BTS 1정거장(수라삭역) 복귀 후 14층 인피니티 풀 수영 및 낮잠 휴식</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">17:30 ~ 19:30</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">17:30 ~ 19:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[도보 7분] 저녁 식사: 다오룽 사톤 12 (Dao Rung)</h3>
+ <h3 class="stop-title" data-editable="true">[도보 7분] 저녁 식사: 다오룽 사톤 12 (Dao Rung)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>세련된 분위기의 이산 &amp; 로컬 다이닝 (주소: 118, 2 Soi Silom 9, Bang Rak)</li>
  <li>추천 메뉴: 항정살 구이(커무양), 쏨땀, 랍(Larb), 찰밥, 맥주</li>
@@ -752,19 +1154,19 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-pink-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-pink-700 text-sm" data-editable="true">19:30 ~ 22:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">19:30 ~ 22:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">태국 적십자 축제 (Red Cross Fair) 관람</h3>
- <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">축제일정</span>
+ <h3 class="stop-title" data-editable="true">태국 적십자 축제 (Red Cross Fair) 관람</h3>
+ <span class="tag tag-event">축제일정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>장소</strong>: 룸피니 공원 (Lumphini Park) · 운영시간: 11:00 ~ 22:00 (무료 입장)</li>
  <li><strong>이동 경로</strong>: 다오룽에서 실롬 로드 따라 도보 15~20분 또는 BTS 총논시역 ➔ 살라댕역(1정거장) 하차 후 4번 게이트 입장</li>
  <li><strong>복귀 경로</strong>: 축제 종료 후 BTS 살라댕역 ➔ 수라삭역(2정거장, 호텔 3층 직결 / 3인 75 THB)</li>
  </ul>
- <div id="festival-schedule-slot" class="mt-3 p-3 bg-pink-50 border border-pink-300 rounded-lg text-xs sm:text-sm text-pink-950" data-editable="true">
+ <div id="festival-schedule-slot" class="callout callout-info" data-editable="true">
  <strong>📌 적십자 축제 타임테이블 업데이트 예정 슬롯:</strong> 2027년 1월 초 태국 적십자사(iredcross.org) 공식 무대 공연 시간표 및 부스 배치가 발표되면 이 영역에 세부 일정을 추가하세요. (준비물: 현금 소액권 또는 GLN QR, 에코백)
  </div>
  </div>
@@ -773,14 +1175,14 @@
  </section>
 
  <!-- ==================== DAY 9 ==================== -->
- <section id="day9" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 9] 왓 아룬, 왓 포 &amp; 아이콘시암 리버사이드 투어 (2027. 01. 20 수요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">차오프라야 강 수상보트 ➔ 새벽사원·와불사 ➔ 아이콘시암 쇼핑 및 리버파크 분수쇼</p>
+ <section id="day9" data-place="bkk" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 9] 왓 아룬, 왓 포 &amp; 아이콘시암 리버사이드 투어 (2027. 01. 20 수요일)</h2>
+ <p class="day-sub" data-editable="true">차오프라야 강 수상보트 ➔ 새벽사원·와불사 ➔ 아이콘시암 쇼핑 및 리버파크 분수쇼</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 3,100 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 3,100 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>왓 아룬 입장료</strong> 200 THB × 3인 = 600 THB</li>
  <li><strong>타띠엔 횡단 페리</strong> 5 THB × 3인 = 15 THB</li>
@@ -790,8 +1192,8 @@
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7186343,100.5127848&destination=13.7437024,100.4860282&travelmode=transit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">사톤 선착장 ➔ 왓 아룬 (수상보트·대중교통)</a></li>
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7437024,100.4860282&destination=13.7459765,100.4902194&travelmode=transit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">왓 아룬 ➔ 타띠엔 선착장 (횡단 페리·대중교통)</a></li>
@@ -800,31 +1202,31 @@
  </ul>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">08:00 ~ 09:30</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">08:00 ~ 09:30</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 조식 및 외출 준비</h3>
+ <h3 class="stop-title" data-editable="true">호텔 조식 및 외출 준비</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>사원 드레스코드 확인: 무릎과 어깨를 가리는 복장 착용 필수</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">09:30 ~ 10:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">09:30 ~ 10:00</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">사톤 선착장 ➔ 왓 아룬 수상보트 이동</h3>
+ <h3 class="stop-title" data-editable="true">사톤 선착장 ➔ 왓 아룬 수상보트 이동</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>BTS 1정거장(사판탁신역) 하차 후 사톤 선착장에서 수상보트 탑승 (약 20분 소요)</li>
  </ul>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">10:00 ~ 11:20</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">10:00 ~ 11:20</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[사원 관람] 왓 아룬 (새벽 사원)</h3>
+ <h3 class="stop-title" data-editable="true">[사원 관람] 왓 아룬 (새벽 사원)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>입장료: 1인 200 THB × 3인 = <strong>600 THB 현금</strong></li>
  <li>주소: 158 Thanon Wang Doem, Wat Arun, Bangkok Yai, Bangkok 10600</li>
@@ -832,10 +1234,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">11:20 ~ 12:45</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">11:20 ~ 12:45</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">타띠엔 횡단 페리 및 타띠엔 골목 점심 식사</h3>
+ <h3 class="stop-title" data-editable="true">타띠엔 횡단 페리 및 타띠엔 골목 점심 식사</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>왓 아룬 ➔ 타띠엔 선착장 횡단 페리 이동 (편도 1인 5 THB, 약 3분)</li>
  <li><strong>점심 식당</strong>: THE SIXTH 6th (왓 포 도보 2분 감성 태국식 카페 / 똠얌꿍, 팟타이, 커리)</li>
@@ -843,10 +1245,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">12:45 ~ 14:15</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">12:45 ~ 14:15</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[사원 관람] 왓 포 (와불사)</h3>
+ <h3 class="stop-title" data-editable="true">[사원 관람] 왓 포 (와불사)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>길이 46m 대형 와불상 관람 · 입장료: 1인 300 THB × 3인 = <strong>900 THB 현금</strong></li>
  <li>주소: 2 Thanon Sanam Chai, Phra Borom Maha Ratchawang, Bangkok 10200</li>
@@ -854,10 +1256,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">14:15 ~ 18:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">14:15 ~ 18:00</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">블루 플래그 보트 ➔ 아이콘시암 (ICONSIAM) 탐방</h3>
+ <h3 class="stop-title" data-editable="true">블루 플래그 보트 ➔ 아이콘시암 (ICONSIAM) 탐방</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>타띠엔 선착장에서 블루 플래그 투어리스트 보트 탑승 ➔ 아이콘시암 선착장 하차</li>
  <li>G층 쑥시암(SookSiam) 실내 수상시장 구경, 쇼핑몰 및 카페 휴식</li>
@@ -865,10 +1267,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">18:00 ~ 20:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">18:00 ~ 20:00</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">아이콘시암 저녁 식사 및 리버파크 분수쇼 (또는 뚜이 무카타·새우 낚시)</h3>
+ <h3 class="stop-title" data-editable="true">아이콘시암 저녁 식사 및 리버파크 분수쇼 (또는 뚜이 무카타·새우 낚시)</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>옵션 A (아이콘시암)</strong>: 6층 진저팜 키친 또는 G층 쑥시암 식사 + 19:30 야외 리버파크 분수쇼 감상</li>
  <li><strong>옵션 B (이색 로컬 체험 추천)</strong>: 아이콘시암 도보 15분 거리 <strong>뚜이 무카타 차른나콘 16 지점(Tui Mu Kratha)</strong> 17:30경 방문 — 태국식 고기·샤브샤브 구이 + 중앙 수조 징거미새우 낚시 1시간 체험(약 100 THB, 구이 요청 시 조리비 별도)</li>
@@ -876,10 +1278,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">20:00 ~</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">20:00 ~</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 복귀</h3>
+ <h3 class="stop-title" data-editable="true">호텔 복귀</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>아이콘시암 무료 셔틀보트 ➔ 사톤 선착장 ➔ BTS 1정거장(수라삭역) 복귀</li>
  </ul>
@@ -889,14 +1291,14 @@
  </section>
 
  <!-- ==================== DAY 10 ==================== -->
- <section id="day10" class="tab-panel">
- <div class="bg-white rounded-xl p-5 mb-4 border-l-4 border-[#0f4c81] shadow-xs">
- <h2 class="text-lg sm:text-xl font-bold text-[#0f4c81]" data-editable="true">[DAY 10] 실롬 타이 쿠킹 클래스 &amp; 방콕 출국 (2027. 01. 21 목요일)</h2>
- <p class="text-sm text-gray-500 mt-1" data-editable="true">호텔 조식(아점)·체크아웃·짐 보관 ➔ (선택) 실롬 카페 요기 · 호텔 휴식 · 적십자 축제 ➔ 실롬 타이 쿠킹 클래스 &amp; 마사지·쇼핑(옵션 A·B) 또는 적십자 축제로 오후 여유(옵션 C, 쿠킹클래스 취소 시) ➔ 18:50 트립닷컴 공항 샌딩(<span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>) ➔ 귀국 비행</p>
+ <section id="day10" data-place="bkk" class="tab-panel">
+ <div class="day-head">
+ <h2 class="day-title" data-editable="true">[DAY 10] 실롬 타이 쿠킹 클래스 &amp; 방콕 출국 (2027. 01. 21 목요일)</h2>
+ <p class="day-sub" data-editable="true">호텔 조식(아점)·체크아웃·짐 보관 ➔ (선택) 실롬 카페 요기 · 호텔 휴식 · 적십자 축제 ➔ 실롬 타이 쿠킹 클래스 &amp; 마사지·쇼핑(옵션 A·B) 또는 적십자 축제로 오후 여유(옵션 C, 쿠킹클래스 취소 시) ➔ 18:50 트립닷컴 공항 샌딩(<span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>) ➔ 귀국 비행</p>
  </div>
 
- <div class="bg-amber-50 rounded-xl p-4 sm:p-5 mb-4 border border-amber-300 shadow-xs">
- <h3 class="font-bold text-amber-900 text-base" data-editable="true">💵 오늘 챙길 현금: 600 THB</h3>
+ <div class="note note-cash">
+ <h3 class="note-title" data-editable="true">💵 오늘 챙길 현금: 600 THB</h3>
  <ul class="mt-2 space-y-1 text-sm text-amber-950 list-disc list-inside" data-editable="true">
  <li><strong>카페 요기(옵션 A) 또는 공항 저녁 간식</strong> 500 THB (500바트 1장)</li>
  <li><strong>공항 샌딩 고속도로 통행료</strong> 약 75 THB (100바트 1장)</li>
@@ -904,19 +1306,19 @@
  </ul>
  </div>
 
- <div class="bg-sky-50 rounded-xl p-4 sm:p-5 mb-4 border border-sky-200 shadow-xs">
- <h3 class="font-bold text-sky-900 text-base" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
+ <div class="note note-route">
+ <h3 class="note-title" data-editable="true">🗺️ 오늘 동선 — 구글맵 경로</h3>
  <ul class="mt-2 space-y-1 text-sm text-sky-950 list-disc list-inside" data-editable="true">
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7184244,100.5219452&destination=13.7261788,100.5252297&waypoints=13.7238431,100.5230926&travelmode=walking" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">옵션 A: 이스틴 ➔ 판나 사워도우 ➔ 실롬 타이 쿠킹 스쿨 (도보)</a></li>
  <li><a href="https://www.google.com/maps/dir/?api=1&origin=13.7184244,100.5219452&destination=13.6818969,100.7468694&travelmode=driving" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">이스틴 그랜드 사톤 ➔ 수완나품 공항 (샌딩 차량)</a></li>
  </ul>
  </div>
 
- <div class="space-y-3">
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">08:30 ~ 11:45</div>
+ <div class="timeline">
+ <div class="stop">
+ <div class="stop-time" data-editable="true">08:30 ~ 11:45</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 조식, 패킹 및 체크아웃</h3>
+ <h3 class="stop-title" data-editable="true">호텔 조식, 패킹 및 체크아웃</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>조식</strong>: 5층 The Glass House <strong>06:00 ~ 11:30</strong> (뷔페 음식 마감 <strong>11:00</strong> · 11:30까지 착석 식사 가능) — 10:00~10:30경 느긋하게 아점으로 든든히 식사</li>
  <li>12:00 이전 체크아웃 진행 (디파짓 1,000 THB 현금 환급 확인)</li>
@@ -925,21 +1327,21 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">12:00 ~ 13:40 <span class="block text-[11px] font-normal text-gray-500 mt-0.5">옵션 C는 오후 전체 대체</span></div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">12:00 ~ 13:40 <span class="block text-[11px] font-normal text-gray-500 mt-0.5">옵션 C는 오후 전체 대체</span></div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">쿠킹 클래스 전 카페 요기 · 호텔 휴식 (옵션 A·B) · 적십자 축제 (옵션 C)</h3>
- <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-0.5 rounded-md">선택 후보 (미정)</span>
+ <h3 class="stop-title" data-editable="true">쿠킹 클래스 전 카페 요기 · 호텔 휴식 (옵션 A·B) · 적십자 축제 (옵션 C)</h3>
+ <span class="tag tag-neutral">선택 후보 (미정)</span>
  </div>
- <div class="mt-3 p-3 bg-slate-50 border border-dashed border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800" data-editable="true">
+ <div class="callout callout-plain" data-editable="true">
  <strong>⏱️ 안내:</strong> <strong>옵션 A·B</strong>는 쿠킹클래스를 진행할 때의 선택입니다. 오후반(14:00~17:00)은 14:30경 첫 요리부터 5코스를 연속 시식하므로, <strong>옵션 A</strong> 카페에 들 경우 <strong>커피 + 빵/샌드위치 1~2개를 3명이 나눠 먹는 정도</strong>만 추천하고, <strong>옵션 B</strong>는 호텔 조식(아점)으로 든든히 먹고 체크아웃·짐 보관 후 호텔에서 쉬다가 13:10 출발하세요. <strong>옵션 C</strong>는 쿠킹클래스를 취소하고 적십자 축제로 오후를 여유롭게 보낼 때 선택합니다(점심은 축제 길거리 음식으로).
  </div>
 
- <div class="mt-3 p-3 border border-gray-200 rounded-lg">
+ <div class="callout callout-plain">
  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
- <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-[#0f4c81]">옵션 A</span> · Panna Sourdough Craft Cafe</p>
- <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-2 py-0.5 rounded-md">도보 중심 · 가장 가까움</span>
+ <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-accent">옵션 A</span> · Panna Sourdough Craft Cafe</p>
+ <span class="tag tag-ok">도보 중심 · 가장 가까움</span>
  <a href="https://maps.google.com/?cid=6299650203854649471&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-blue-600 hover:underline">📍 지도 보기</a>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
@@ -950,10 +1352,10 @@
  </ul>
  </div>
 
- <div class="mt-2 p-3 border border-gray-200 rounded-lg">
+ <div class="callout callout-plain">
  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
- <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-[#0f4c81]">옵션 B</span> · 느긋한 호텔 조식(아점) 후 체크아웃 &amp; 바로 이동</p>
- <span class="bg-amber-50 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded-md">5층 The Glass House 조식 · 여유로운 아점</span>
+ <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-accent">옵션 B</span> · 느긋한 호텔 조식(아점) 후 체크아웃 &amp; 바로 이동</p>
+ <span class="tag tag-warn">5층 The Glass House 조식 · 여유로운 아점</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>조식</strong>: 5층 The Glass House 조식 <strong>06:00 ~ 11:30</strong> (뷔페 음식 마감 <strong>11:00</strong> · 11:30까지 착석 식사 가능) — 10:00~10:30경 느긋하게 아점으로 든든히 식사</li>
@@ -962,10 +1364,10 @@
  </ul>
  </div>
 
- <div class="mt-2 p-3 border border-gray-200 rounded-lg">
+ <div class="callout callout-plain">
  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
- <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-[#0f4c81]">옵션 C</span> · 태국 적십자 축제 (쿠킹클래스 미진행 · 여유 대안)</p>
- <span class="bg-pink-50 text-pink-700 text-xs font-semibold px-2 py-0.5 rounded-md">쿠킹클래스 대체 · 11:00~22:00 · 무료 입장</span>
+ <p class="font-bold text-gray-900 text-sm" data-editable="true"><span class="text-accent">옵션 C</span> · 태국 적십자 축제 (쿠킹클래스 미진행 · 여유 대안)</p>
+ <span class="tag tag-event">쿠킹클래스 대체 · 11:00~22:00 · 무료 입장</span>
  <a href="https://maps.google.com/?q=Lumphini+Park+Bangkok" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-blue-600 hover:underline">📍 지도 보기</a>
  </div>
  <p class="mt-1 text-xs text-gray-500" data-editable="true">전제: 쿠킹클래스 무료 취소 기한(<strong>2027-01-20 00:00 방콕 시각 이전</strong>) 내 취소 시 선택</p>
@@ -978,12 +1380,12 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">13:40 ~ 17:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">13:40 ~ 17:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">방콕 실롬 타이 쿠킹 클래스 (오후 클래스)</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">방콕 실롬 타이 쿠킹 클래스 (오후 클래스)</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>클룩 예약번호</strong>: <span class="secret-field" data-secret-key="cooking_res" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span> / <strong>바우처번호</strong>: <span class="secret-field" data-secret-key="cooking_voucher" data-masked="🔒 •••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••••••</span> (성인 만 6세 이상 3명)</li>
@@ -991,16 +1393,16 @@
  <li>태국 대표 요리 직접 조리 및 늦은 점심 시식</li>
  <li><strong>결제 금액</strong>: 100,215원 (클룩 결제완료) · <strong>무료 취소</strong>: 2027년 1월 20일 00:00 (방콕 시각, GMT+7) 이전</li>
  </ul>
- <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-900" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>필수 준수:</strong> 쿠킹스쿨 확정 회신에 따라 수업(14:00) 시작 20분 전인 <strong>13:40까지 도착하여 로비 대기 권장</strong> (클룩 바우처 안내는 수업 15분 전인 13:45까지 미팅 장소 대기 / 모바일 바우처 제시 / 지각·노쇼 시 환불 불가)
  </div>
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">17:00 ~ 18:45</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">17:00 ~ 18:45</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 복귀 · 14층 수영장 샤워 · 짐 수령</h3>
+ <h3 class="stop-title" data-editable="true">호텔 복귀 · 14층 수영장 샤워 · 짐 수령</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>호텔 복귀</strong>: 쿠킹 클래스 종료(17:00) 후 도보 약 18분 ➔ 17:20경 호텔 도착 (옵션 C는 18:00까지 일정 후 18:20경 복귀)</li>
  <li><strong>샤워 · 환복</strong>: 14층 수영장에서 샤워 (체크아웃 후 이용 가능 — 예약사이트 안내, 체크인 때 프런트에 확인 · 수건 제공). 샤워용품·갈아입을 옷은 작은 가방에 따로 챙겨 두기</li>
@@ -1009,10 +1411,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">18:45 ~ 18:50</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">18:45 ~ 18:50</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">호텔 로비 도착 및 샌딩 차량 대기</h3>
+ <h3 class="stop-title" data-editable="true">호텔 로비 도착 및 샌딩 차량 대기</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li><strong>탑승 준비</strong>: 픽업 시간(<strong>18:50</strong>) 전인 <strong>18:45까지 호텔 로비 대기</strong> · 담당 기사 정보는 픽업 전까지 트립닷컴 예약 페이지에서 확인</li>
  <li>운전기사는 로비 밖 출입 도로 / 주 도로에서 대기할 수 있으므로 로비 밖 차량 번호판(Ujoys Transfer) 확인</li>
@@ -1021,19 +1423,19 @@
  </div>
 
  <!-- 18:50 ~ 20:00 (트립닷컴 공항 샌딩 확정) -->
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">18:50 ~ 20:00</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">18:50 ~ 20:00</div>
  <div>
  <div class="flex flex-wrap items-center gap-2">
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">공항 샌딩 차량 이동 (트립닷컴 컴포트 플러스)</h3>
- <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">예약확정</span>
+ <h3 class="stop-title" data-editable="true">공항 샌딩 차량 이동 (트립닷컴 컴포트 플러스)</h3>
+ <span class="tag tag-ok">예약확정</span>
  </div>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
- <li><strong>트립닷컴 예약번호</strong>: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong> (PIN: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="sending_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong>) · <strong>운영업체</strong>: Ujoys Transfer (전화: 0800464688 / 이메일: lymangu2025@163.com / 트립닷컴 예약 페이지 온라인 채팅 지원)</li>
+ <li><strong>트립닷컴 예약번호</strong>: <strong class="text-accent"><span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong> (PIN: <strong class="text-accent"><span class="secret-field" data-secret-key="sending_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong>) · <strong>운영업체</strong>: Ujoys Transfer (전화: 0800464688 / 이메일: lymangu2025@163.com / 트립닷컴 예약 페이지 온라인 채팅 지원)</li>
  <li><strong>출발 - 도착</strong>: 2027. 01. 21 (목) <strong>18:50</strong> 이스틴 그랜드 호텔 사톤 방콕 ➔ 수완나품 공항 M · <strong>항공편</strong>: 진에어 LJ002 (22:50 출발) · <strong>결제 금액</strong>: 26,265원 (세금·기타 요금 포함)</li>
  <li><strong>차종 / 정원 / 수하물</strong>: 컴포트 플러스 · 최대 성인 4명 · 수하물 4개 (28인치 2개 대응) · 승객: 성인 3명</li>
  </ul>
- <div class="mt-3 p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-900" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>⏱️ 샌딩 차량 안내 및 무료 취소 규정:</strong><br>
  • <strong>기사 정보:</strong> 서비스 제공업체(Ujoys Transfer)가 2027-01-21 16:50(현지 시간) 이전에 담당 기사 정보를 업데이트할 예정입니다. 픽업 시간까지 기사 정보가 업데이트되지 않으면 전액 환불 및 보상 제공.<br>
  • <strong>무료 취소:</strong> 2027년 1월 21일 <strong>12:50 (현지시간)</strong> 이전까지 무료 취소 가능.<br>
@@ -1043,10 +1445,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">20:00 ~ 22:50</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">20:00 ~ 22:50</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">출국 수속, 자동출입국심사 및 코랄 라운지 이용</h3>
+ <h3 class="stop-title" data-editable="true">출국 수속, 자동출입국심사 및 코랄 라운지 이용</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>진에어 카운터 체크인 &amp; 위탁수하물 수속 (택스 리펀 물품이 있다면 짐 부치기 전 10번 게이트 인근 세관 도장 먼저 받기)</li>
  <li><strong>보안 검색 및 출국 심사 (약 20~40분 소요)</strong>: 수완나품 공항 자동출국심사(Automatic Channel, 4층)는 외국인 전 국적 전자여권(e-Passport) 소지자도 이용 가능(2023년 12월부터) · 단, 어린이·비전자여권(구형)·장애인은 직원 심사대(현장 안내에 따름)</li>
@@ -1055,10 +1457,10 @@
  </div>
  </div>
 
- <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 shadow-xs grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-2 sm:gap-4">
- <div class="font-bold text-[#0f4c81] text-sm" data-editable="true">22:50 ~ 06:05</div>
+ <div class="stop">
+ <div class="stop-time" data-editable="true">22:50 ~ 06:05</div>
  <div>
- <h3 class="font-bold text-gray-900 text-base" data-editable="true">[DAY 11 귀국] 진에어 LJ002편 (BKK ➔ ICN T2) 및 AMANO 발렛 차량 인수</h3>
+ <h3 class="stop-title" data-editable="true">[DAY 11 귀국] 진에어 LJ002편 (BKK ➔ ICN T2) 및 AMANO 발렛 차량 인수</h3>
  <ul class="mt-2 space-y-1 text-sm text-gray-700 list-disc list-inside" data-editable="true">
  <li>다음 날 <strong>2027. 01. 22 (금) 06:00~06:05</strong> 인천공항 제2여객터미널(T2) 도착</li>
  <li>입국 수속 및 수하물 수령 후 <strong>AMANO 발렛 주차 접수처에서 현대 싼타페TM (<span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span>) 인수</strong> 및 귀가</li>
@@ -1069,13 +1471,13 @@
  </section>
 
  <!-- ==================== 예약·디파짓 요약 ==================== -->
- <section id="bookings" class="tab-panel">
- <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-xs">
- <h2 class="text-lg font-bold text-[#0f4c81] pb-3 mb-4 border-b-2 border-blue-50" data-editable="true">확정된 예약 번호, 무료 대기·취소 기한, eSIM 및 디파짓 총정리</h2>
+ <section id="bookings" data-place="info" class="tab-panel">
+ <div class="panel">
+ <h2 class="text-lg font-bold text-accent pb-3 mb-4 border-b-2 border-blue-50" data-editable="true">확정된 예약 번호, 무료 대기·취소 기한, eSIM 및 디파짓 총정리</h2>
  <div class="overflow-x-auto">
  <table class="w-full text-left border-collapse text-sm" data-editable="true">
  <thead>
- <tr class="bg-slate-50 text-[#0f4c81] border-b border-gray-200">
+ <tr class="table-head">
  <th class="py-3 px-3 font-bold whitespace-nowrap">날짜</th>
  <th class="py-3 px-3 font-bold whitespace-nowrap">항목 / 업체</th>
  <th class="py-3 px-3 font-bold whitespace-nowrap">예약·확정 번호</th>
@@ -1087,35 +1489,35 @@
  <tr>
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/12~22</td>
  <td class="py-3 px-3"><strong>유심사 태국 eSIM</strong><br><span class="text-xs text-gray-500">11일 / 매일 1GB+무제한 × 3개</span></td>
- <td class="py-3 px-3">주문번호:<br><strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="esim_order" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span></strong></td>
+ <td class="py-3 px-3">주문번호:<br><strong class="text-accent"><span class="secret-field" data-secret-key="esim_order" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span></strong></td>
  <td class="py-3 px-3">결제완료<br><span class="text-xs text-gray-500">(발급기한: 2027-05-26)</span></td>
  <td class="py-3 px-3">• <strong>한국 출국 전:</strong> QR 미리 등록 후 '회선 끔' 유지 (삭제 절대 금지)<br>• <strong>방콕 착륙 후:</strong> 한국 유심 데이터 로밍 끄기 ➔ 태국 eSIM 켜기 ➔ 데이터 로밍 ON ➔ 셀룰러 데이터 전환</td>
  </tr>
  <tr class="bg-blue-50/30">
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/12~22</td>
  <td class="py-3 px-3"><strong>인천공항 T2 발렛 주차</strong><br><span class="text-xs text-gray-500">AMANO 주차대행서비스<br>(인천국제공항 제2여객터미널)</span></td>
- <td class="py-3 px-3">차량번호:<br><strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span></strong><br><span class="text-xs text-gray-500">(현대 싼타페TM)</span></td>
+ <td class="py-3 px-3">차량번호:<br><strong class="text-accent"><span class="secret-field" data-secret-key="car_plate" data-masked="🔒 •••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••</span></strong><br><span class="text-xs text-gray-500">(현대 싼타페TM)</span></td>
  <td class="py-3 px-3">예약확정<br><span class="text-xs text-gray-500">(귀국 시 주차료 정산)</span></td>
  <td class="py-3 px-3">• <strong>입고 일시:</strong> 2027.01.12 (화) <strong>14:30 ~ 15:30</strong> (T2 공식 주차대행 접수장)<br>• <strong>귀국 인수:</strong> 2027.01.22 (금) <strong>06:00</strong> 인천공항 T2 도착 후 차량 인수</td>
  </tr>
  <tr class="bg-emerald-50/30">
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/12 (화)</td>
  <td class="py-3 px-3"><strong>공항 픽업 (트립닷컴)</strong><br><span class="text-xs text-gray-500">Trip.com Transfers (0838618193)<br>컴포트 플러스 (최대 성인 4명 · 수하물 4개)</span></td>
- <td class="py-3 px-3">트립닷컴 예약번호:<br><strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>PIN: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="pickup_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
+ <td class="py-3 px-3">트립닷컴 예약번호:<br><strong class="text-accent"><span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>PIN: <strong class="text-accent"><span class="secret-field" data-secret-key="pickup_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
  <td class="py-3 px-3">결제완료<br><span class="text-xs text-gray-500">26,847원 (세금·기타 요금 포함)</span></td>
  <td class="py-3 px-3">• <strong>픽업일시:</strong> 2027.01.12 <strong>22:20</strong> (BKK ➔ 람부트리 하우스 · 항공편 LJ001 21:35 도착 기준)<br>• <strong>대기 규정:</strong> 항공편 지연 시 <strong>무제한 무료 대기</strong> (트립닷컴 공항 픽업 정책)<br>• <strong>무료 취소:</strong> 2027.01.12 <strong>16:20 (현지시간)</strong> 이전<br>• <strong>기사 정보:</strong> 픽업 시간 전까지 제공업체가 담당 기사 정보 업데이트 예정</td>
  </tr>
  <tr>
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/12 (화)</td>
  <td class="py-3 px-3"><strong>람부뜨리 하우스</strong><br><span class="text-xs text-gray-500">Standard Triple</span></td>
- <td class="py-3 px-3">아고다: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="agoda_res" data-masked="🔒 ••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••</span></strong></td>
+ <td class="py-3 px-3">아고다: <strong class="text-accent"><span class="secret-field" data-secret-key="agoda_res" data-masked="🔒 ••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••</span></strong></td>
  <td class="py-3 px-3">확정서 미기재<br><span class="text-xs text-gray-500">(현장 소액 대비 ~500 THB)</span></td>
  <td class="py-3 px-3">• 금연실·큰 침대 요청 승인 완료<br>• <span class="text-xs text-gray-500">무료취소: 01/11 23:59 이전</span></td>
  </tr>
  <tr>
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/13~18</td>
  <td class="py-3 px-3"><strong>롬프라야 페리/버스</strong><br><span class="text-xs text-gray-500">방콕 ↔ 코타오 왕복</span></td>
- <td class="py-3 px-3">바우처: <strong class="text-[#0f4c81]">No. <span class="secret-field" data-secret-key="lomprayah_voucher" data-masked="🔒 ••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••</span></strong></td>
+ <td class="py-3 px-3">바우처: <strong class="text-accent">No. <span class="secret-field" data-secret-key="lomprayah_voucher" data-masked="🔒 ••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••</span></strong></td>
  <td class="py-3 px-3">없음 (결제완료)</td>
  <td class="py-3 px-3">• 01/13 05:20 카오산 오피스 체크인<br>• 01/18 09:30 매핫 오피스 체크인</td>
  </tr>
@@ -1129,21 +1531,21 @@
  <tr>
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/18~21</td>
  <td class="py-3 px-3"><strong>이스틴 그랜드 사톤</strong><br><span class="text-xs text-gray-500">Sky Superior Triple</span></td>
- <td class="py-3 px-3">트립닷컴: <span class="secret-field" data-secret-key="trip_res" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span><br>호텔확정: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="hotel_conf" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span></strong><br>PIN: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="hotel_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
+ <td class="py-3 px-3">트립닷컴: <span class="secret-field" data-secret-key="trip_res" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span><br>호텔확정: <strong class="text-accent"><span class="secret-field" data-secret-key="hotel_conf" data-masked="🔒 ••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••••••••••</span></strong><br>PIN: <strong class="text-accent"><span class="secret-field" data-secret-key="hotel_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
  <td class="py-3 px-3"><strong class="text-amber-800">총 1,000 THB</strong><br><span class="text-xs text-gray-500">(현금 즉시환급 / 카드 2~4주)</span></td>
  <td class="py-3 px-3">• 3인 조식 포함 (06:00~11:30)<br>• <strong class="text-rose-600">두리안 반입 절대 금지</strong><br>• <span class="text-xs text-gray-500">무료취소: 2026/12/28 23:59 이전</span></td>
  </tr>
  <tr>
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/21 (목)</td>
  <td class="py-3 px-3"><strong>실롬 타이 쿠킹 클래스</strong><br><span class="text-xs text-gray-500">오후 클래스 (3인)</span></td>
- <td class="py-3 px-3">클룩: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="cooking_res" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>바우처: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="cooking_voucher" data-masked="🔒 •••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••••••</span></strong></td>
+ <td class="py-3 px-3">클룩: <strong class="text-accent"><span class="secret-field" data-secret-key="cooking_res" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>바우처: <strong class="text-accent"><span class="secret-field" data-secret-key="cooking_voucher" data-masked="🔒 •••••••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••••••</span></strong></td>
  <td class="py-3 px-3">결제완료<br><span class="text-xs text-gray-500">100,215원</span></td>
  <td class="py-3 px-3">• <strong class="text-amber-800">13:40까지 도착 및 로비 대기 권장 (클룩 바우처 기준 13:45까지 대기)</strong><br>• <span class="text-xs text-gray-500">수업 14:00~17:00 (지각·노쇼 환불불가)</span><br>• <span class="text-xs text-gray-500">무료취소: 2027/01/20 00:00 (방콕 시각) 이전</span></td>
  </tr>
  <tr class="bg-emerald-50/30">
  <td class="py-3 px-3 whitespace-nowrap font-medium">01/21 (목)</td>
  <td class="py-3 px-3"><strong>공항 샌딩 (트립닷컴)</strong><br><span class="text-xs text-gray-500">Ujoys Transfer (0800464688)<br>컴포트 플러스 (최대 성인 4명 · 수하물 4개)</span></td>
- <td class="py-3 px-3">트립닷컴 예약번호:<br><strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>PIN: <strong class="text-[#0f4c81]"><span class="secret-field" data-secret-key="sending_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
+ <td class="py-3 px-3">트립닷컴 예약번호:<br><strong class="text-accent"><span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span></strong><br>PIN: <strong class="text-accent"><span class="secret-field" data-secret-key="sending_pin" data-masked="🔒 ••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 ••••</span></strong></td>
  <td class="py-3 px-3">결제완료<br><span class="text-xs text-gray-500">26,265원 (세금·기타 요금 포함)</span></td>
  <td class="py-3 px-3">• <strong>픽업 일시:</strong> 2027.01.21 <strong>18:50</strong> 이스틴 그랜드 호텔 사톤 방콕 ➔ 수완나품 공항 M<br>• <strong>차량:</strong> 컴포트 플러스 (최대 성인 4명 · 수하물 4개)<br>• <strong>무료 취소:</strong> 2027.01.21 <strong>12:50 (현지시간)</strong> 이전<br>• <strong>기사 정보:</strong> 픽업 전까지 제공업체가 담당 기사 정보 업데이트 예정</td>
  </tr>
@@ -1153,13 +1555,13 @@
 
  <!-- 공항 라운지 이용 계획 -->
  <div class="mt-6 pt-5 border-t border-gray-200" data-editable="true">
- <h3 class="text-base font-bold text-[#0f4c81] mb-3">✈️ 공항 라운지 이용 계획 (출국 · 귀국 카드 배정)</h3>
+ <h3 class="text-base font-bold text-accent mb-3">✈️ 공항 라운지 이용 계획 (출국 · 귀국 카드 배정)</h3>
  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
- <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+ <div class="callout callout-plain">
  <p class="font-bold text-gray-900">1. 출국 라운지 (01/12 인천공항 T2)</p>
  <p class="text-gray-600 mt-1">• <strong>삼성카드 THE 1</strong> &amp; <strong>KB국민 노리2 체크카드 (Global)</strong> 이용 (출국 전 더 라운지 앱 등록 및 전월 실적 충족 여부 확인)</p>
  </div>
- <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+ <div class="callout callout-plain">
  <p class="font-bold text-gray-900">2. 귀국 라운지 (01/21 방콕 수완나품 공항)</p>
  <p class="text-gray-600 mt-1">• <strong>하나카드 JADE Classic</strong> 이용 (코랄 라운지 국제선 출국장 3층 C·D·E구역 / 탑승 게이트 방향에 맞춰 C 또는 E구역 추천)</p>
  </div>
@@ -1169,17 +1571,17 @@
  </section>
 
  <!-- ==================== 예상 경비표 ==================== -->
- <section id="budget" class="tab-panel">
- <div class="bg-white rounded-xl p-5 border border-gray-200 shadow-xs">
+ <section id="budget" data-place="info" class="tab-panel">
+ <div class="panel">
  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 mb-4 border-b-2 border-blue-50 gap-1">
- <h2 class="text-lg font-bold text-[#0f4c81]" data-editable="true">3인 가족 현지 경비 및 환전 6만 바트 운용 계획</h2>
+ <h2 class="text-lg font-bold text-accent" data-editable="true">3인 가족 현지 경비 및 환전 6만 바트 운용 계획</h2>
  <span class="text-xs text-gray-500">기준 환율: 1 THB ≈ 40원 · 보유 현금 <strong>60,000 THB</strong> (1,000바트 40장 · 500바트 32장 · 100바트 40장)</span>
  </div>
 
  <div class="overflow-x-auto">
  <table class="w-full text-left border-collapse text-sm" data-editable="true">
  <thead>
- <tr class="bg-slate-50 text-[#0f4c81] border-b border-gray-200">
+ <tr class="table-head">
  <th class="py-3 px-3 font-bold whitespace-nowrap">결제 구분</th>
  <th class="py-3 px-3 font-bold">세부 항목</th>
  <th class="py-3 px-3 font-bold text-right whitespace-nowrap">예상 금액 (THB)</th>
@@ -1188,42 +1590,42 @@
  </thead>
  <tbody class="divide-y divide-gray-200">
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded">현금 지출</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-info">현금 지출</span></td>
  <td class="py-3 px-3">코타오 다이브원 3인 다이빙 잔금 (예약금 2,000 THB 제외)</td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">30,700 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">1,228,000원</td>
  </tr>
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded">현금 지출</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-info">현금 지출</span></td>
  <td class="py-3 px-3">코타오 5박 숙박비 (1박 2,100 THB × 5박)</td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">10,500 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">420,000원</td>
  </tr>
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded">현금 지출</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-info">현금 지출</span></td>
  <td class="py-3 px-3">사원 입장료 (왓 아룬 600 + 왓 포 900)</td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">1,500 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">60,000원</td>
  </tr>
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded">현금 지출</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-info">현금 지출</span></td>
  <td class="py-3 px-3">로컬 식비(족발덮밥, 다오룽 등), 입도세(60), 고속도로 통행료(75), 편의점</td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">2,500 ~ 3,000 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">110,000원</td>
  </tr>
- <tr class="bg-blue-50/80 font-bold text-[#0f4c81]">
+ <tr class="bg-blue-50/80 font-bold text-accent">
  <td colspan="2" class="py-3.5 px-3">필수 현금 지출 합계 (보유 60,000 THB 대비 약 14,300~14,800 THB 여유)</td>
  <td class="py-3.5 px-3 text-right tabular-nums">45,200 ~ 45,700 THB</td>
  <td class="py-3.5 px-3 text-right tabular-nums">약 182만 원</td>
  </tr>
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2 py-0.5 rounded">디파짓 (환급)</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-warn">디파짓 (환급)</span></td>
  <td class="py-3 px-3">람부뜨리(~500) + 코타오(~1,000) + 이스틴 그랜드 사톤(1,000)</td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">2,500 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">100,000원 (전액환급)</td>
  </tr>
  <tr>
- <td class="py-3 px-3 whitespace-nowrap"><span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5 rounded">카드 / GLN</span></td>
+ <td class="py-3 px-3 whitespace-nowrap"><span class="tag tag-ok">카드 / GLN</span></td>
  <td class="py-3 px-3">시내 그랩/볼트, BTS, 아이콘시암 식사·쇼핑, 마사지, 랍우본(GLN QR) <span class="text-xs text-gray-400">(트립닷컴 픽업 26,847원 <span class="secret-field" data-secret-key="klook_pickup" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>·트립닷컴 샌딩 26,265원 <span class="secret-field" data-secret-key="klook_sending" data-masked="🔒 •••••••••" onclick="if(!isUnlocked){openUnlockModal();}" title="클릭하여 개인정보 잠금 해제">🔒 •••••••••</span>·쿠킹 클래스 100,215원 사전결제 완료로 절감)</span></td>
  <td class="py-3 px-3 text-right font-medium tabular-nums">약 7,000 ~ 9,000 THB</td>
  <td class="py-3 px-3 text-right text-gray-600 tabular-nums">약 28만 ~ 36만 원</td>
@@ -1232,7 +1634,7 @@
  </table>
  </div>
 
- <div class="mt-4 p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-xs sm:text-sm text-amber-950" data-editable="true">
+ <div class="callout callout-warn" data-editable="true">
  <strong>💵 일차별 챙길 현금 (합계 60,000 THB) — 각 DAY 탭 맨 위에도 표시</strong><br>
  DAY 1 500 · DAY 2 1,860 · DAY 3~6 4,400 (1일 1,100) · DAY 7 43,700 (다이브원 잔금·숙박 41,200 포함) · DAY 8 2,000 · DAY 9 3,100 · DAY 10 600 · <strong>예비·팁·잔돈 3,840</strong><br>
  <span class="text-amber-800">예비 3,840 THB는 따로 한 봉투에 들고 다니며, 팁·썽태우·모자란 잔돈에 씁니다. 디파짓 2,500 THB(람부뜨리 500 · 다이브원 1,000 · 이스틴 1,000)는 전액 돌려받아요.</span>
@@ -1243,7 +1645,7 @@
  </main>
 
  <script>
- const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v26';
+ const STORAGE_KEY = 'bangkok_kohtao_itinerary_2027_v27';
  let isEditMode = false;
  let isViewAllMode = false;
 
@@ -1258,6 +1660,22 @@
  }, 2400);
  }
 
+ function scrollBehavior() {
+ return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+ }
+
+ // 여행 기간에는 오늘(태국 시간) 날짜의 탭을 먼저 연다
+ function tabForToday() {
+ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date());
+ const byDate = {
+ '2027-01-12': 'day1', '2027-01-13': 'day2',
+ '2027-01-14': 'day3-6', '2027-01-15': 'day3-6', '2027-01-16': 'day3-6', '2027-01-17': 'day3-6',
+ '2027-01-18': 'day7', '2027-01-19': 'day8', '2027-01-20': 'day9',
+ '2027-01-21': 'day10', '2027-01-22': 'day10'
+ };
+ return byDate[today] || 'day1';
+ }
+
  function switchTab(targetId) {
  if (isViewAllMode) {
  toggleViewAllMode();
@@ -1268,22 +1686,16 @@
 
  tabBtns.forEach(btn => {
  const isTarget = btn.getAttribute('data-tab') === targetId;
+ btn.classList.toggle('active', isTarget);
  if (isTarget) {
- btn.classList.add('active', 'border-[#0f4c81]', 'text-[#0f4c81]', 'bg-blue-50/60', 'font-bold');
- btn.classList.remove('border-transparent', 'text-gray-500', 'font-semibold');
- const sub = btn.querySelector('span');
- if (sub) {
- sub.classList.remove('text-gray-400');
- sub.classList.add('text-gray-600');
+ btn.setAttribute('aria-current', 'true');
+ // 좁은 화면에서 선택한 날짜가 노선도 가운데로 오도록
+ const nav = document.getElementById('tabNav');
+ if (nav) {
+ nav.scrollTo({ left: btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: scrollBehavior() });
  }
  } else {
- btn.classList.remove('active', 'border-[#0f4c81]', 'text-[#0f4c81]', 'bg-blue-50/60', 'font-bold');
- btn.classList.add('border-transparent', 'text-gray-500', 'font-semibold');
- const sub = btn.querySelector('span');
- if (sub) {
- sub.classList.remove('text-gray-600');
- sub.classList.add('text-gray-400');
- }
+ btn.removeAttribute('aria-current');
  }
  });
 
@@ -1297,7 +1709,7 @@
  }
  });
 
- window.scrollTo({ top: 0, behavior: 'smooth' });
+ window.scrollTo({ top: 0, behavior: scrollBehavior() });
  }
 
  function toggleViewAllMode() {
@@ -1343,8 +1755,7 @@
  if (editBtnText) editBtnText.textContent = '수정 완료';
  if (editIcon) editIcon.textContent = '✅';
  if (toggleEditBtn) {
- toggleEditBtn.classList.remove('bg-white/15');
- toggleEditBtn.classList.add('bg-blue-600', 'border-blue-400');
+ toggleEditBtn.classList.add('is-on');
  }
  if (editBanner) editBanner.classList.remove('hidden');
  editables.forEach(el => el.setAttribute('contenteditable', 'true'));
@@ -1354,8 +1765,7 @@
  if (editBtnText) editBtnText.textContent = '일정 직접 수정';
  if (editIcon) editIcon.textContent = '✏️';
  if (toggleEditBtn) {
- toggleEditBtn.classList.add('bg-white/15');
- toggleEditBtn.classList.remove('bg-blue-600', 'border-blue-400');
+ toggleEditBtn.classList.remove('is-on');
  }
  if (editBanner) editBanner.classList.add('hidden');
  editables.forEach(el => el.removeAttribute('contenteditable'));
@@ -1417,6 +1827,10 @@
  }
  const cloneSecretBtnText = cloneDoc.querySelector('#secretBtnText');
  if (cloneSecretBtnText) cloneSecretBtnText.textContent = '개인정보 보기';
+ const cloneSecretBtn = cloneDoc.querySelector('#toggleSecretBtn');
+ if (cloneSecretBtn) cloneSecretBtn.classList.remove('is-unlocked');
+ const cloneEditBtn = cloneDoc.querySelector('#toggleEditBtn');
+ if (cloneEditBtn) cloneEditBtn.classList.remove('is-on');
  const cloneSecretBtnIcon = cloneDoc.querySelector('#secretBtnIcon');
  if (cloneSecretBtnIcon) cloneSecretBtnIcon.textContent = '🔓';
  const cloneBanner = cloneDoc.querySelector('#editBanner');
@@ -1565,8 +1979,7 @@
  if (btnText) btnText.textContent = '다시 잠그기';
  if (btnIcon) btnIcon.textContent = '🔒';
  if (btn) {
- btn.classList.remove('bg-amber-400', 'hover:bg-amber-500', 'text-slate-900');
- btn.classList.add('bg-white/20', 'hover:bg-white/30', 'text-white', 'border', 'border-white/30');
+ btn.classList.add('is-unlocked');
  }
  closeUnlockModal();
  showToast('개인정보 잠금이 해제되었습니다.');
@@ -1602,8 +2015,7 @@
  if (btnText) btnText.textContent = '개인정보 보기';
  if (btnIcon) btnIcon.textContent = '🔓';
  if (btn) {
- btn.classList.add('bg-amber-400', 'hover:bg-amber-500', 'text-slate-900');
- btn.classList.remove('bg-white/20', 'hover:bg-white/30', 'text-white', 'border', 'border-white/30');
+ btn.classList.remove('is-unlocked');
  }
  showToast('개인정보가 다시 마스킹되었습니다.');
  }
@@ -1619,7 +2031,7 @@
 
  document.addEventListener('DOMContentLoaded', () => {
  loadSavedContent();
- switchTab('day1');
+ switchTab(tabForToday());
  });
  </script>
 </body>
